@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="inventory">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تصور بصري ثابت لواجهة إدارة المخزون والمشتريات ضمن ERP.">
+    <title>إدارة المخزون والمشتريات | Inventory &amp; Procurement | ERP</title>
+    <link rel="stylesheet" href="erp-showcase.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-mark">م</span><span>مدار <small>ERP</small></span></div>
+            <div class="demo-badge">نموذج تصميم فقط<br>البيانات المعروضة افتراضية</div>
+            <p class="nav-label">المخزون والمشتريات</p>
+            <div class="side-nav" aria-label="أقسام المخزون والمشتريات">
+                <span class="active" aria-current="page"><i class="fa-solid fa-chart-pie"></i>نظرة عامة</span>
+                <span><i class="fa-solid fa-box"></i>الأصناف</span>
+                <span><i class="fa-solid fa-warehouse"></i>المستودعات</span>
+                <span><i class="fa-solid fa-cart-flatbed"></i>طلبات الشراء</span>
+                <span><i class="fa-solid fa-right-left"></i>حركة المخزون</span>
+            </div>
+            <div class="sidebar-note">تصور واجهة ثابت لعرض فكرة إدارة المخزون ضمن نظام ERP.</div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div><span class="crumb">مدار ERP / المخزون والمشتريات</span><div class="page-title">لوحة التحكم</div></div>
+                <div class="top-meta"><span>الاثنين، 8 ديسمبر 2026</span><span class="avatar">م</span><strong>محمود محمد السعيد</strong></div>
+            </header>
+
+            <div class="page-intro">
+                <div><h1>إدارة المخزون والمشتريات</h1><p><bdi dir="ltr">Inventory &amp; Procurement Management</bdi> — ملخص لحالة الأصناف وعمليات التوريد.</p></div>
+                <a class="back-link" href="./index.html#erp-designs"><i class="fa-solid fa-arrow-right"></i> العودة إلى البورتفوليو</a>
+            </div>
+
+            <section class="metric-grid" aria-label="مؤشرات تجريبية">
+                <article class="metric-card"><div class="metric-head"><span>إجمالي الأصناف</span><span class="metric-icon"><i class="fa-solid fa-boxes-stacked"></i></span></div><strong class="metric-value">1,284</strong><span class="metric-foot"><span class="positive">+6.4%</span> عن الشهر الماضي</span></article>
+                <article class="metric-card"><div class="metric-head"><span>قيمة المخزون</span><span class="metric-icon"><i class="fa-solid fa-coins"></i></span></div><strong class="metric-value">86.4 م</strong><span class="metric-foot">ليرة سورية • قيمة افتراضية</span></article>
+                <article class="metric-card"><div class="metric-head"><span>أصناف منخفضة</span><span class="metric-icon"><i class="fa-solid fa-arrow-trend-down"></i></span></div><strong class="metric-value">18</strong><span class="metric-foot"><span class="warning">تحتاج مراجعة</span></span></article>
+                <article class="metric-card"><div class="metric-head"><span>طلبات شراء مفتوحة</span><span class="metric-icon"><i class="fa-solid fa-truck-ramp-box"></i></span></div><strong class="metric-value">12</strong><span class="metric-foot">4 بانتظار الاستلام</span></article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel">
+                    <div class="panel-heading"><div><h2>حركة المخزون</h2><p>استلام وصرف الأصناف خلال الأسبوع</p></div><span class="period-label">آخر 7 أيام</span></div>
+                    <div class="chart" aria-label="رسم توضيحي لحركة المخزون">
+                        <div class="bar-group"><span class="bar" style="--bar-height:45%"></span><span class="bar-label">الأحد</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:66%"></span><span class="bar-label">الإثنين</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:52%"></span><span class="bar-label">الثلاثاء</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:78%"></span><span class="bar-label">الأربعاء</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:58%"></span><span class="bar-label">الخميس</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:88%"></span><span class="bar-label">الجمعة</span></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:62%"></span><span class="bar-label">السبت</span></div>
+                    </div>
+                    <div class="legend"><span><i></i>حركة الأصناف — بيانات افتراضية</span></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-heading"><div><h2>المخزون حسب الفئة</h2><p>نسب توضيحية</p></div></div>
+                    <div class="summary-list">
+                        <div><div class="summary-row"><span>مواد خام</span><strong>42%</strong></div><div class="progress"><span style="width:42%"></span></div></div>
+                        <div><div class="summary-row"><span>منتجات جاهزة</span><strong>31%</strong></div><div class="progress"><span style="width:31%"></span></div></div>
+                        <div><div class="summary-row"><span>مستلزمات تشغيل</span><strong>18%</strong></div><div class="progress"><span style="width:18%"></span></div></div>
+                        <div><div class="summary-row"><span>أخرى</span><strong>9%</strong></div><div class="progress"><span style="width:9%"></span></div></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-heading"><div><h2>أصناف تحتاج متابعة</h2><p>أمثلة توضيحية لمستويات إعادة الطلب</p></div><span class="period-label">بيانات تجريبية</span></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>رمز الصنف</th><th>اسم الصنف</th><th>الفئة</th><th>المتوفر</th><th>حد الطلب</th><th>الحالة</th></tr></thead>
+                    <tbody>
+                        <tr><td>ITM-1048</td><td><strong>ورق طباعة A4</strong></td><td>مستلزمات مكتبية</td><td>12 صندوق</td><td>20 صندوق</td><td><span class="status pending">طلب إعادة</span></td></tr>
+                        <tr><td>ITM-0872</td><td><strong>حبر طابعة أسود</strong></td><td>مستلزمات مكتبية</td><td>4 قطع</td><td>10 قطع</td><td><span class="status hold">مخزون منخفض</span></td></tr>
+                        <tr><td>ITM-2210</td><td><strong>عبوات تغليف</strong></td><td>مواد تعبئة</td><td>38 حزمة</td><td>50 حزمة</td><td><span class="status pending">طلب إعادة</span></td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+            <footer class="prototype-footer">تصور واجهة من إعداد محمود محمد السعيد • للعرض فقط، دون وظائف ERP فعلية</footer>
+        </main>
+    </div>
+</body>
+</html>

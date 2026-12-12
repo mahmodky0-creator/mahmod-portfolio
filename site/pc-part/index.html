@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="PC Part: متجر قطع الكمبيوتر. كروت شاشة، معالجات، ذاكرة، كيسات وملحقات بأسعار واضحة، والدفع عند الاستلام.">
+<title>PC PART | متجر قطع الكمبيوتر</title>
+<style>html{background:#0A0A0A}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* =====================================================
+   ألوان الموقع: أسود + برتقالي جمري + كريمي (مستوحاة من الصورة)
+   غيّر القيم هون وكل الصفحة بتتغير
+   ===================================================== */
+:root{
+  /* الخلفيات */
+  --bg:#0A0A0A;           /* خلفية الصفحة (أسود) */
+  --card:#141210;         /* البطاقات ومربع البحث */
+  --card-2:#1D1A17;       /* حقول الإدخال وخلفية الصور */
+  --line:#2B2622;         /* الحدود */
+  --deep:#050505;         /* أغمق درجة (كبسولة الجملة تحت البحث) */
+
+  /* البرتقالي الجمري (التمييز) */
+  --ember:#F25C0A;        /* الأزرار الرئيسية */
+  --ember-dark:#D94E05;   /* hover */
+  --ember-deep:#7A2D06;   /* برتقالي غامق للحدود */
+  --ember-light:#FF9A3B;  /* برتقالي فاتح للنصوص الصغيرة */
+  --on-ember:#0A0A0A;     /* لون الكلام فوق الأزرار البرتقالية */
+
+  /* ألوان النصوص */
+  --title:#F4EFE6;        /* العناوين (اسم القطعة، القطع المتوفرة) */
+  --text:#E6E0D5;         /* النص العادي */
+  --muted:#978B7E;        /* النص الثانوي (المواصفات، القسم) */
+  --price:#F4EFE6;        /* السعر */
+  --hero-text:#F4EFE6;    /* عنوان الهيرو */
+  --hero-sub:#A89C8D;     /* النص تحت العنوان */
+
+  /* حالات */
+  --err:#FF7A66;
+
+  /* الشكل */
+  --radius-card:20px;
+  --shadow-card:0 1px 2px rgba(0,0,0,.5);
+  --shadow-hover:0 18px 34px -14px rgba(242,92,10,.28);
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+a,button,input{font:inherit}
+:focus-visible{outline:3px solid var(--ember-light);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* ---------- الهيدر والهيرو ---------- */
+header{background:var(--bg);color:var(--title);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-size:24px;font-weight:700;color:var(--title)}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.hero{
+  background:radial-gradient(900px 360px at 90% -20%,rgba(242,92,10,.22) 0%,transparent 65%),var(--bg);
+  color:var(--hero-text);padding:32px 0 52px
+}
+.hero h1{margin:0 0 12px;font-size:clamp(32px,6vw,52px);line-height:1.2}
+.hero h1 span{display:block;color:var(--ember)}
+.hero p{margin:0 0 24px;max-width:56ch;color:var(--hero-sub);font-size:18px}
+
+/* مربع البحث */
+.search{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;max-width:720px;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
+.search input{flex:1;min-width:0;border:0;padding:10px 14px;font-size:16px;color:var(--text);background:transparent}
+.search input::placeholder{color:var(--muted)}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:3px solid var(--ember-light)}
+.search .btn{border-radius:11px;background:var(--ember);color:var(--on-ember);font-weight:700}
+.search .btn:hover{background:var(--ember-dark)}
+
+/* الجملة تحت البحث: نازلة أكتر وبخلفية أغمق */
+.hero .hint{
+  display:inline-block;margin:30px 0 0;padding:8px 18px;
+  background:var(--deep);border:1px solid var(--ember-deep);border-radius:999px;
+  color:#B8AB9B;font-size:14px;max-width:none
+}
+
+/* ---------- عام ---------- */
+.btn{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:var(--ember);color:var(--on-ember);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--ember-dark)}
+main{padding:36px 0 60px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{margin:0;font-size:28px;color:var(--title)}
+.head h2{position:relative;padding-inline-start:16px}
+.head h2::before{content:"";position:absolute;inset-inline-start:0;top:.3em;bottom:.3em;width:5px;border-radius:5px;background:var(--ember)}
+#count{font-size:14px;color:var(--ember-light);background:rgba(242,92,10,.14);padding:2px 12px;border-radius:999px}
+
+/* ---------- الأقسام (الكل، شاشات...) ---------- */
+.chips{
+  display:flex;gap:10px;margin-bottom:26px;padding:4px 2px 10px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+@media (min-width:760px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{
+  flex:none;min-height:44px;padding:0 22px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-weight:500;white-space:nowrap;cursor:pointer;
+}
+.chip:hover{border-color:var(--ember);color:var(--ember-light)}
+.chip[aria-pressed="true"]{
+  background:var(--ember);border-color:var(--ember);color:var(--on-ember);font-weight:700;
+  box-shadow:0 8px 20px -8px rgba(242,92,10,.7);
+}
+.chip[aria-pressed="true"]::before{
+  content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--on-ember);margin-inline-end:8px
+}
+
+/* ---------- بطاقات المنتجات ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);
+  padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-card);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--ember-deep)}
+.ph{
+  position:relative;overflow:hidden;
+  aspect-ratio:4/3;width:100%;border-radius:14px;color:var(--muted);font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#221E1A 0%,#171412 100%);
+}
+/* صورة القطعة: خلفية كريمي والصورة بتندمج معها (multiply) حتى ما يبين مربع أبيض */
+button.ph{border:0;padding:0;width:100%;font:inherit;cursor:zoom-in}
+.ph.has-img{background:#F4EFE6}
+.ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
+.img-err{font-size:11px;direction:ltr;padding:8px;text-align:center;word-break:break-all;color:var(--ember-light)}
+.ph:not(.has-img) .tag3d{display:none}
+.card:hover .ph img{transform:scale(1.06)}
+.card.clickable{cursor:pointer}
+.tag3d{position:absolute;inset-block-start:8px;inset-inline-start:8px;background:var(--on-ember);color:var(--ember-light);font-size:12px;font-weight:700;line-height:1.4;padding:2px 10px;border-radius:999px;border:1px solid var(--ember-deep)}
+
+/* ---------- نافذة عرض القطعة (تأثير 3D) ---------- */
+#viewDlg{max-width:640px}
+.stage3d{
+  perspective:1000px;height:clamp(230px,58vw,340px);display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 40%,#2A2420 0%,#0E0C0B 75%);
+  border-radius:16px;margin-bottom:8px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden
+}
+.stage3d.grabbing{cursor:grabbing}
+.obj3d{
+  --ry:0deg;--rx:0deg;--s:1;--gx:50%;
+  position:relative;width:min(78%,400px);aspect-ratio:4/3;
+  transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));
+  will-change:transform
+}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.face.front{background:#F4EFE6;padding:12px}
+.face.front img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;-webkit-user-drag:none}
+.face.back{transform:rotateY(180deg);background:linear-gradient(135deg,#1D1A17,#0A0A0A);display:grid;place-content:center;text-align:center;gap:6px;border:1px solid var(--ember-deep)}
+.face.back strong{font-size:30px;color:var(--ember)}
+.face.back span{font-size:14px;color:var(--muted);padding:0 16px}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent calc(var(--gx) - 18%),rgba(255,255,255,.6) var(--gx),transparent calc(var(--gx) + 18%));mix-blend-mode:soft-light}
+.hint3d{margin:0 0 14px;text-align:center;font-size:13px;color:var(--muted)}
+.view-meta{display:grid;gap:8px}
+.view-meta .specs{font-size:15px}
+.cat{font-size:14px;color:var(--muted)}
+.card .cat{
+  align-self:flex-start;font-size:12.5px;font-weight:500;color:var(--ember-light);
+  background:rgba(242,92,10,.14);padding:2px 12px;border-radius:999px
+}
+.card h3{margin:0;font-size:18px;line-height:1.4;color:var(--title)}
+.specs{margin:0;font-size:15px;line-height:1.5;color:#C4B8A9}
+.compat{
+  font-size:13.5px;color:var(--text);background:rgba(242,92,10,.07);border-radius:12px;
+  padding:8px 12px;border-inline-start:3px solid var(--ember)
+}
+.row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed #3A332D}
+.price{font-size:26px;font-weight:700;color:var(--price)}
+.badge{font-size:13.5px;font-weight:500;padding:3px 12px;border-radius:999px;background:var(--card-2);color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.ok{color:var(--title)} .badge.ok::before{background:var(--ember)}
+.badge.low{color:var(--ember-light);background:rgba(242,92,10,.14)}
+.badge.out{color:var(--muted);background:var(--card-2)}
+.order{width:100%;margin-top:8px;border-radius:12px}
+
+.sk{pointer-events:none}
+.sk i{display:block;border-radius:10px;background:#26262B;position:relative;overflow:hidden}
+.sk i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.07) 50%,transparent 80%);transform:translateX(100%);animation:sk-shine 1.4s infinite}
+@keyframes sk-shine{to{transform:translateX(-100%)}}
+.sk .sk-img{aspect-ratio:4/3;border-radius:14px}
+.sk .sk-l1{height:14px;width:34%}.sk .sk-l2{height:20px;width:80%}.sk .sk-l3{height:14px;width:60%}
+.sk .sk-row{display:flex;justify-content:space-between;gap:12px}
+.sk .sk-p{height:26px;width:34%}.sk .sk-b{height:24px;width:28%;border-radius:999px}
+.sk .sk-btn{height:46px;border-radius:12px}
+.sk .sk-bar{height:44px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.sk i::after{animation:none}}
+.msg{grid-column:1/-1;padding:28px;text-align:center;background:var(--card);border:1px dashed #3A332D;border-radius:14px;color:var(--muted)}
+.note{margin-top:28px;font-size:14px;color:var(--muted);text-align:center}
+footer{background:var(--bg);border-top:1px solid var(--line);color:var(--muted);padding:24px 0;font-size:14px}
+
+/* ---------- الحساب والسلة ---------- */
+.auth{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--hero-sub)}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--ember-light);cursor:pointer;text-decoration:underline;display:inline-flex;align-items:center}
+.who{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn:disabled{background:#2B2622;color:#7C7167;cursor:not-allowed}
+.toast{margin:0 0 16px;font-size:15px;color:var(--ember-light);font-weight:500}
+.toast:empty{display:none}
+.hdr{display:flex;align-items:center;gap:16px}
+.cartbtn{min-height:44px;padding:0 16px;border:1px solid #3A332D;border-radius:10px;background:transparent;color:var(--title);cursor:pointer}
+.cartbtn:hover{border-color:var(--ember);color:var(--ember-light)}
+.link.dark{color:var(--ember-light)}
+dialog{border:0;border-radius:var(--radius-card);padding:22px;max-width:560px;width:calc(100% - 32px);color:var(--text);background:var(--card);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dlg-head h2{font-size:22px}
+.line{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:10px}
+.qbtn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:18px;cursor:pointer}
+.qbtn:hover{border-color:var(--ember)}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:14px 0 4px;color:var(--title)}
+.msgline{color:var(--muted);margin:8px 0}
+.ok{color:var(--ember-light);font-weight:500}
+form.co label{display:block;margin:10px 0 4px;font-size:14px;color:var(--muted)}
+form.co input,form.co textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
+form.co input:focus,form.co textarea:focus{border-color:var(--ember)}
+.co-err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn,.card,.cartbtn{transition:background .18s,color .18s,transform .18s,box-shadow .18s,border-color .18s}
+  /* الأقسام: الـ transform بيتحكم فيه Motion (spring) فما منحط عليه transition */
+  .chip{transition:background .18s,color .18s,box-shadow .18s,border-color .18s}
+}
+/* ---------- الفلاتر والترتيب ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:-8px 0 22px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.filters label{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.filters select,.filters input[type=number]{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.filters input[type=number]{width:96px}
+.filters input[type=checkbox]{width:18px;height:18px;accent-color:var(--ember)}
+.filters select:focus-visible,.filters input:focus-visible{outline:3px solid var(--ember-light)}
+/* ---------- واتساب وروابط التفاصيل ---------- */
+.wa-float{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#25D366;color:#0A0A0A;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+.wa-float:hover{background:#1FBF5B}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:10px;background:transparent;border:1px solid #25D366;color:#25D366;font-weight:700;text-decoration:none;width:100%}
+.wa-btn:hover{background:rgba(37,211,102,.12)}
+.more-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #3A332D;border-radius:10px;color:var(--ember-light);text-decoration:none;font-weight:500}
+.more-link:hover{border-color:var(--ember)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* ================= تصميم المتجر الجديد (ترويسة + أقسام بعدد + فلاتر جانبية) ================= */
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;min-height:76px}
+.bar .search{max-width:none;width:100%;border-radius:14px;padding:6px;box-shadow:none;align-items:center}
+.search .sicon{width:20px;height:20px;margin-inline-start:10px;color:var(--muted);flex:none}
+.search .btn{min-height:40px;padding:0 18px}
+.nav{border-top:1px solid var(--line)}
+.navin{display:flex;gap:6px;flex-wrap:wrap;min-height:52px;align-items:center}
+.navin a{padding:8px 14px;border-radius:999px;color:var(--text);text-decoration:none;font-weight:500;font-size:15px}
+.navin a:hover{background:var(--card-2);color:var(--ember-light)}
+.navin a.hot{background:var(--ember);color:var(--on-ember);font-weight:700}
+.navin a.hot:hover{background:var(--ember-dark);color:var(--on-ember)}
+@media (max-width:820px){
+  .bar{grid-template-columns:1fr auto;grid-template-areas:"logo hdr" "search search";gap:10px 12px;padding-block:10px}
+  .bar .logo{grid-area:logo}.bar .hdr{grid-area:hdr}.bar .search{grid-area:search}
+  .navin{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.navin a{white-space:nowrap}
+  .bar .logo{white-space:nowrap}.bar .logo small{display:none}
+  .bar .who{display:none}.bar .auth{gap:2px;font-size:13px}.bar .hdr{gap:6px}
+}
+main{padding:26px 0 60px}
+.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.page-title h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.2;color:var(--title)}
+.page-title #count{display:inline-block;margin-top:6px;padding:0;background:none;color:var(--muted);font-size:15px;border-radius:0}
+.tools{display:flex;gap:10px;align-items:center}
+.tools select{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;min-width:150px}
+.viewtog{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.viewtog button{width:46px;min-height:44px;border:0;background:var(--card);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.viewtog button[aria-pressed="true"]{background:var(--ember);color:var(--on-ember)}
+.viewtog svg,.chip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:0 14px 0 18px}
+.chip[aria-pressed="true"]::before{content:none}
+.chip .n{min-width:28px;padding:1px 8px;border-radius:999px;background:var(--card-2);color:var(--muted);font-size:13px;text-align:center}
+.chip[aria-pressed="true"] .n{background:rgba(10,10,10,.22);color:var(--on-ember)}
+.activef{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.activef:empty{display:none}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.pill:hover{border-color:var(--ember);color:var(--ember-light)}
+.shop{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.shop{grid-template-columns:1fr}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:6px 18px 14px}
+.side>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;color:var(--title)}
+.side>summary::-webkit-details-marker{display:none}
+.side>summary::after{content:"+";color:var(--ember-light);font-size:22px}
+.side[open]>summary::after{content:"−"}
+.fgroup{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 10px;min-width:0}
+.fgroup legend{padding:0;font-weight:700;color:var(--title);font-size:15px;float:inline-start;width:100%;margin-bottom:8px}
+.fgroup legend+*{clear:both}
+.frow{display:flex;gap:8px;align-items:center}
+.frow input[type=number]{width:100%;min-width:0;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.fchk{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;color:var(--text);font-size:15px}
+.fchk input{width:18px;height:18px;accent-color:var(--ember);flex:none}
+.fchk .c{margin-inline-start:auto;color:var(--muted);font-size:13px}
+.side .link{padding:0;min-height:40px}
+.grid.list{grid-template-columns:1fr}
+@media (min-width:641px){
+  .grid.list .card{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:18px;row-gap:8px;align-content:start}
+  .grid.list .card>*{grid-column:2}
+  .grid.list .card>.ph{grid-column:1;grid-row:1/span 7;height:auto;min-height:170px;aspect-ratio:4/3}
+}
+.left-badge{position:absolute;inset-block-start:8px;inset-inline-end:8px;background:var(--ember);color:var(--on-ember);font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:8px;pointer-events:none}
+
+/* ================= الكيسات: صور بدوران تلقائي ================= */
+.pcx{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:center;margin:4px 0 30px;padding:28px;overflow:hidden;
+  background:radial-gradient(520px 260px at 25% 55%,rgba(242,92,10,.20),transparent 70%),linear-gradient(180deg,var(--card),#0D0B0A);border:1px solid var(--line);border-radius:24px}
+.pcx h2{margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.25}
+.pcx p{margin:0 0 20px;font-size:17px;color:var(--hero-sub);max-width:40ch}
+.pcx .btn{display:inline-flex;align-items:center;text-decoration:none}
+.pcx-stage{position:relative;display:flex;justify-content:space-around;align-items:flex-end;gap:10px;min-height:360px;perspective:1100px;padding-bottom:26px;
+  background:radial-gradient(ellipse 60% 70% at 50% 38%,rgba(255,170,90,.16),transparent 70%)}
+/* أرضية المعرض: قرص ضوء برتقالي تحت الكيسين */
+.pcx-stage::before{content:"";position:absolute;left:4%;right:4%;bottom:8px;height:70px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(242,92,10,.38),rgba(242,92,10,.10) 60%,transparent);filter:blur(6px);pointer-events:none}
+.pcx-item{position:relative;width:46%;display:flex;justify-content:center;align-items:flex-end;height:320px}
+.pcx-item::after{content:"";position:absolute;bottom:-4px;left:14%;right:14%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+/* حركة هادئة: ميلان خفيف يمين/يسار مع طفو، بدل دوران كامل (الصورة مسطّحة وبتظهر مقلوبة من الخلف) */
+.pcx-spin{height:100%;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;
+  animation:pcxSway 7s ease-in-out infinite;will-change:transform;transition:transform .25s ease-out}
+.pcx-item.b .pcx-spin{animation-delay:-3.5s}
+.pcx-stage.tilt .pcx-spin{animation:none}
+.pcx-spin img{max-height:100%;max-width:100%;width:auto;object-fit:contain;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.65)) drop-shadow(0 0 26px var(--glow,rgba(242,92,10,.28)))}
+.pcx-item:not(.b){--glow:rgba(255,40,40,.30)}
+.pcx-item.b{--glow:rgba(90,200,255,.30)}
+/* انعكاس على الأرضية (Chrome/Edge/Safari؛ بالمتصفحات التانية بيبقى الظل بس) */
+.pcx-spin img{-webkit-box-reflect:below -2px linear-gradient(transparent 62%,rgba(255,255,255,.22))}
+@keyframes pcxSway{0%,100%{transform:translateY(0) rotateY(-13deg)}50%{transform:translateY(-8px) rotateY(13deg)}}
+@media (max-width:760px){.pcx{grid-template-columns:1fr;padding:20px}.pcx-stage{min-height:260px}.pcx-item{height:230px}.pcx-stage{min-height:290px}}
+@media (prefers-reduced-motion:reduce){.pcx-spin{animation:none;transform:rotateY(-14deg)}}
+/* ================= ترويسة v2: البحث والأيقونات بصف التنقل ================= */
+.bar{display:flex;grid-template-columns:none;min-height:64px}
+.navin{flex-wrap:nowrap;overflow:visible;gap:8px;min-height:60px}
+.navlinks{display:flex;gap:6px;flex:none}
+.navin .search{flex:1;max-width:440px;min-width:0;margin-inline-start:20px;border-radius:12px;padding:4px;box-shadow:none;align-items:center}
+.navin .search .btn{min-height:38px;padding:0 16px}
+.navin .hdr{margin-inline-start:auto;gap:8px}
+/* ترويسة بعرض الشاشة كاملة: الروابط والبحث لأقصى اليمين، والأيقونات لأقصى اليسار */
+.bar,.navin{max-width:none;padding-inline:clamp(16px,2.5vw,40px)}
+.iconbtn{position:relative;width:46px;height:46px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--title);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:2px;text-decoration:none;list-style:none;padding:0}
+.iconbtn::-webkit-details-marker{display:none}
+.iconbtn:hover,.acct[open]>.iconbtn{background:var(--card-2);color:var(--ember-light)}
+.iconbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.acct>.iconbtn{width:auto;padding:0 8px}
+.acct>.iconbtn svg:last-child{width:14px;height:14px}
+.cbadge{position:absolute;inset-block-start:2px;inset-inline-end:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--ember);color:var(--on-ember);font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.cbadge:empty,.cbadge[data-n="0"]{display:none}
+.auth{position:relative;display:block}
+.acct{position:relative}
+.menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:210px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);display:grid;gap:2px}
+.menu .who{max-width:none;padding:8px 12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);margin-bottom:4px;direction:ltr;text-align:right}
+.menu a,.menu button{display:flex;align-items:center;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer;font:inherit;text-align:start;width:100%}
+.menu a:hover,.menu button:hover{background:var(--card-2);color:var(--ember-light)}
+@media (max-width:820px){
+  .navin{flex-wrap:wrap;overflow:visible;gap:8px 8px;padding-block:8px}
+  .navlinks{flex:1 1 100%;overflow-x:auto;scrollbar-width:none}.navlinks a{white-space:nowrap}
+  .navin .search{flex:1 1 100%;margin-inline-start:0}
+  /* الموبايل: الأيقونات (حساب / سلة / عربة) تطلع لأعلى اليسار على سطر اللوغو */
+    header{position:relative}
+    .navin .hdr{position:absolute;top:9px;left:clamp(16px,2.5vw,40px);margin:0}
+    .menu{left:0;right:auto}  
+      
+}
+.pcx-spin img.plate{background:#F4EFE6;border-radius:14px}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" style="text-decoration:none">PC Part<small>متجر قطع الكمبيوتر</small></a>
+  </div>
+  <nav class="nav" aria-label="التنقل الرئيسي"><div class="wrap navin" id="navin">
+    <div class="navlinks" id="navlinks"><a href="#top">الرئيسية</a><a href="#shop">المتجر</a><a href="#cases" class="hot">الكيسات</a></div>
+    <form class="search" id="searchForm" role="search">
+      <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" maxlength="50" autocomplete="off" placeholder="ابحث عن قطعة أو رقمها أو موديل جهازك..." aria-label="ابحث بالموديل أو رقم القطعة">
+      <button class="btn" type="submit">بحث</button>
+    </form>
+    <div class="hdr">
+      <a class="iconbtn" href="orders.html" id="ordersBtn" aria-label="طلباتي" title="طلباتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></a>
+      <button class="iconbtn" id="cartBtn" type="button" aria-label="السلة" title="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.8 9.5a2 2 0 0 1-2 1.5H6.8a2 2 0 0 1-2-1.5z"/><path d="M8 9l3-5M16 9l-3-5"/></svg><span class="cbadge" id="cartCount">0</span></button>
+      <div class="auth" id="auth"></div>
+    </div>
+  </div></nav>
+</header>
+
+<main id="shop">
+  <div class="wrap">
+    <section class="pcx" id="cases" aria-label="الكيسات">
+      <div>
+        <h2>كيسات بتناسب ذوقك</h2>
+        <p>أبيض أو أسود، بزجاج جانبي وإضاءة. اختار الهيكل اللي بيناسب جهازك.</p>
+        <a class="btn" href="#shop" id="shopCases">تسوّق الكيسات</a>
+      </div>
+      <div class="pcx-stage" aria-hidden="true">
+        <div class="pcx-item"><div class="pcx-spin"><img src="images/case-black.png" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="pcx-item b"><div class="pcx-spin"><img src="images/case-white.png" alt="" loading="lazy" decoding="async"></div></div>
+      </div>
+    </section>
+
+    <div class="page-title">
+      <div><h1>قطع الكمبيوتر</h1><span id="count" aria-live="polite"></span></div>
+      <div class="tools">
+        <select id="fSort" aria-label="ترتيب المنتجات"><option value="new">الأحدث</option><option value="asc">السعر: الأرخص أولاً</option><option value="desc">السعر: الأغلى أولاً</option></select>
+        <div class="viewtog" role="group" aria-label="طريقة العرض">
+          <button type="button" id="vList" aria-pressed="false" aria-label="عرض قائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
+          <button type="button" id="vGrid" aria-pressed="true" aria-label="عرض شبكة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+    <div class="chips" id="chips" role="group" aria-label="أقسام القطع"></div>
+    <div class="activef" id="activeF" aria-label="الفلاتر المفعّلة"></div>
+
+    <div class="shop">
+      <details class="side" id="side" open>
+        <summary>الفلاتر والمواصفات</summary>
+        <fieldset class="fgroup"><legend>السعر ($)</legend>
+          <div class="frow"><input id="fMin" type="number" min="0" inputmode="decimal" placeholder="من" aria-label="السعر من"><span aria-hidden="true">–</span><input id="fMax" type="number" min="0" inputmode="decimal" placeholder="إلى" aria-label="السعر إلى"></div>
+        </fieldset>
+        <fieldset class="fgroup"><legend>التوفر</legend>
+          <label class="fchk"><input type="checkbox" id="fStock"> متوفر فقط</label>
+        </fieldset>
+        <div id="specGroups"></div>
+        <button type="button" class="link" id="fReset">مسح كل الفلاتر</button>
+      </details>
+      <div class="grid" id="grid" aria-busy="true"><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article><article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article></div>
+    </div>
+    <p class="note">المنتجات والأسعار أمثلة توضيحية، وستُستبدل ببيانات حقيقية.</p>
+  </div>
+</main>
+
+
+<dialog id="viewDlg" aria-labelledby="viewTitle">
+  <div class="dlg-head"><h2 id="viewTitle"></h2><button type="button" class="link dark" id="viewClose">إغلاق</button></div>
+  <div class="stage3d" id="stage3d">
+    <div class="obj3d" id="obj3d">
+      <div class="face front"><img id="viewImg" alt=""><div class="glare"></div></div>
+      <div class="face back"><strong>PC Part</strong><span id="viewBack"></span></div>
+    </div>
+  </div>
+  <p class="hint3d">اسحب القطعة بإصبعك أو بالماوس لتدويرها</p>
+  <div class="view-meta" id="viewMeta"></div>
+</dialog>
+
+<dialog id="cartDlg" aria-labelledby="cartTitle">
+  <div class="dlg-head"><h2 id="cartTitle">سلة الطلب</h2><button type="button" class="link dark" id="cartClose">إغلاق</button></div>
+  <div id="cartBody"></div>
+</dialog>
+
+<script src="js/demo-db.js"></script>
+<script src="js/config.js"></script>
+<script src="js/social.js"></script>
+<script src="js/menu.js"></script>
+<script>
+(async () => {
+  const cfg = window.LABPART_CONFIG;
+  const grid = document.getElementById('grid');
+  const say = t => { const d = document.createElement('div'); d.className = 'msg'; d.textContent = t; grid.replaceChildren(d); };
+
+  // ---------- Motion: حركات الدخول ----------
+  // اختيارية بالكامل: إذا تعذر تحميل المكتبة أو المستخدم مفعّل "تقليل الحركة" الموقع بيشتغل عادي بدون حركة.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionReady = reduceMotion ? Promise.resolve(null) : Promise.race([
+    import('https://cdn.jsdelivr.net/npm/motion@12.38.0/+esm').catch(() => null),
+    new Promise(r => setTimeout(() => r(null), 3000))
+  ]);
+
+  // حركة الهيرو: كل عنصر بيبدأ قبل ما يخلص اللي قبله بـ 0.3 ثانية (at: "-0.3")
+  motionReady.then(m => {
+    if (!m) return;
+    m.animate([
+      ['.page-title',  { opacity: [0, 1], y: [24, 0] }, { duration: 0.55 }],
+      ['.search',      { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, at: '-0.35' }],
+      ['.navin',       { opacity: [0, 1] },             { duration: 0.4, at: '-0.3' }]
+    ]);
+  });
+
+  // حركة البطاقات: بتظهر واحدة ورا الثانية كل ما انعرضت نتائج جديدة
+  async function revealCards() {
+    const m = await motionReady;
+    if (!m) return;
+    const els = [...grid.querySelectorAll('.card')];
+    if (!els.length) return;
+    els.forEach(e => { e.style.opacity = '0'; });
+    const a = m.animate(els, { opacity: [0, 1], y: [24, 0] },
+      { duration: 0.45, delay: m.stagger(0.06), ease: 'easeOut' });
+    // نشيل الستايل المؤقت حتى ما يخرّب تأثير الـ hover اللي بالـ CSS
+    a.finished.then(() => els.forEach(e => { e.style.removeProperty('opacity'); e.style.removeProperty('transform'); }));
+  }
+
+  // حركة الأقسام (spring): نفس فكرة animate(element, {...}, { type: "spring", stiffness: 300 })
+  // استخدمنا scale بدل rotate: 90 لأن تدوير الكبسولة 90 درجة بيقلب الكتابة العربية على جنب.
+  // scale = رقم أو [من, إلى]. hovering = true يعني الماوس فوق القسم.
+  async function springChip(el, scale, hovering) {
+    const m = await motionReady;
+    if (!m || !el) return;
+    el.dataset.hover = hovering ? '1' : '';
+    const a = m.animate(el, { scale }, { type: 'spring', stiffness: 300, damping: 14 });
+    a.finished.then(() => { if (!el.dataset.hover) el.style.removeProperty('transform'); });
+  }
+
+  // ---------- عرض القطعة بتأثير 3D ----------
+  // ملاحظة: هاد تأثير 3D على صورة مسطحة (دوران وانعكاس ضوء ووجه خلفي)، مو مجسم 3D حقيقي.
+
+  // صور احتياطية: بتظهر حتى لو image_url فاضي بالقاعدة (لازم المجلد images يكون مرفوع)
+  // ---------- واتساب: الرقم من js/config.js (WHATSAPP_NUMBER بصيغة دولية بدون + مثل 963XXXXXXXXX) ----------
+  const WA = /^\d{8,15}$/.test(String((cfg || {}).WHATSAPP_NUMBER || '')) ? String(cfg.WHATSAPP_NUMBER) : null;
+  const waLink = text => WA ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text) : null;
+  function setupWhatsApp() {
+    const href = waLink('السلام عليكم، عندي استفسار بخصوص قطعة من متجر PC Part.');
+    if (!href) return;
+    const a = el('a', 'wa-float', 'واتساب');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'تواصل معنا عبر واتساب');
+    document.body.append(a);
+    const nv = document.getElementById('navlinks');
+    if (nv) { const c = el('a', '', 'تواصل معنا'); c.href = href; c.target = '_blank'; c.rel = 'noopener noreferrer'; nv.append(c); }
+  }
+
+  const IMG_BY_SKU = {
+    'BAT-HT03XL': 'images/battery-ht03xl.jpg',
+    'KEY-IP330': 'images/keyboard.jpg',
+    'SCR-156-FHD': 'images/screen-156.jpg',
+    'GPU-RTX5080-16GB': 'images/gpu-rtx5080.jpg',
+    'RAM-DDR5-32GB': 'images/ram-ddr5-32gb.jpg',
+    'CASE-BLACK-GLASS': 'images/case-black.jpg',
+    'CASE-WHITE-ARGB': 'images/case-white.jpg'
+  };
+
+  // بنقبل بس صور من مجلد images/ أو روابط https، أي شي تاني بيتجاهل
+  function safeImg(u) {
+    return (typeof u === 'string' && /^(images\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/.test(u)) ? u : null;
+  }
+
+  const view = {
+    dlg: document.getElementById('viewDlg'),
+    stage: document.getElementById('stage3d'),
+    obj: document.getElementById('obj3d'),
+    img: document.getElementById('viewImg'),
+    title: document.getElementById('viewTitle'),
+    back: document.getElementById('viewBack'),
+    meta: document.getElementById('viewMeta')
+  };
+  const pose = { ry: 0, rx: 0 };
+  let anim = null, raf = 0, idleTimer = 0, dragging = false, last = null;
+
+  function setPose(ry, rx, scale = 1, opacity = 1) {
+    pose.ry = ry; pose.rx = rx;
+    const s = view.obj.style;
+    s.setProperty('--ry', ry.toFixed(2) + 'deg');
+    s.setProperty('--rx', rx.toFixed(2) + 'deg');
+    s.setProperty('--s', scale.toFixed(3));
+    s.setProperty('--gx', (50 + ry * 1.3).toFixed(1) + '%'); // مكان لمعة الضوء
+    s.opacity = opacity;
+  }
+
+  function stopAll() {
+    if (anim) { try { anim.stop(); } catch (e) { /* ignore */ } anim = null; }
+    cancelAnimationFrame(raf);
+    clearTimeout(idleTimer);
+  }
+
+  // رجوع القطعة لوضعها بحركة spring (نفس فكرة animate(..., { type: "spring", stiffness }))
+  async function springTo(ry, rx) {
+    if (anim) { try { anim.stop(); } catch (e) { /* ignore */ } }
+    const m = await motionReady;
+    const r0 = pose.ry, x0 = pose.rx;
+    if (!m) {                                  // بدون Motion: انتقال CSS بسيط
+      view.obj.style.transition = 'transform .45s ease';
+      setPose(ry, rx);
+      setTimeout(() => { view.obj.style.transition = ''; }, 500);
+      return;
+    }
+    anim = m.animate(0, 1, {
+      type: 'spring', stiffness: 120, damping: 12,
+      onUpdate: t => setPose(r0 + (ry - r0) * t, x0 + (rx - x0) * t)
+    });
+  }
+
+  // تمايل خفيف لحاله لما المستخدم ما يكون ماسك القطعة
+  function startSwing() {
+    if (reduceMotion || dragging || !view.dlg.open) return;
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    const tick = now => {
+      if (!view.dlg.open || dragging) return;
+      const t = (now - t0) / 1000;
+      setPose(Math.sin(t * 1.1) * 22, Math.sin(t * 0.8) * 4);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  // دخول القطعة: بتدور وبتكبر بحركة spring
+  async function enterView() {
+    const m = await motionReady;
+    if (!m) { setPose(0, 0); startSwing(); return; }
+    setPose(-80, 8, 0.6, 0);
+    anim = m.animate(0, 1, {
+      type: 'spring', stiffness: 110, damping: 11,
+      onUpdate: t => setPose(-80 * (1 - t), 8 * (1 - t), 0.6 + 0.4 * t, Math.max(0, Math.min(1, t * 1.6)))
+    });
+    (anim.finished || Promise.resolve()).then(() => { if (!dragging) startSwing(); }).catch(() => {});
+  }
+
+  function openView(p, imgUrl) {
+    stopAll();
+    view.title.textContent = p.name;
+    view.img.src = imgUrl;
+    view.img.alt = p.name;
+    view.back.textContent = p.name;
+
+    const [label, cls] = stockStatus(p);
+    const nodes = [];
+    if (p.description) nodes.push(el('p', 'specs', p.description));
+    const specs = Object.values(p.specs || {}).filter(v => typeof v === 'string' || typeof v === 'number');
+    if (specs.length) {
+      const sp = el('p', 'specs');
+      specs.forEach((v, i) => { if (i) sp.append(' • '); sp.append(el('bdi', '', String(v))); });
+      nodes.push(sp);
+    }
+    const row = el('div', 'row');
+    row.append(el('span', 'price', '$' + Number(p.price).toFixed(2)), el('span', 'badge ' + cls, label));
+    const buy = el('button', 'btn order', cls === 'out' ? 'غير متوفر' : 'أضف إلى السلة');
+    buy.type = 'button';
+    buy.disabled = cls === 'out';
+    buy.addEventListener('click', () => { addToCart(p); view.dlg.close(); });
+    const more = el('a', 'more-link', 'عرض التفاصيل الكاملة');
+    more.href = 'product.html?id=' + encodeURIComponent(p.id);
+    const extra = [more];
+    const wl = waLink('السلام عليكم، بدي أسأل عن: ' + p.name + ' (' + p.sku + ')');
+    if (wl) { const w = el('a', 'wa-btn', 'اسأل عن هالقطعة عبر واتساب'); w.href = wl; w.target = '_blank'; w.rel = 'noopener noreferrer'; extra.push(w); }
+    view.meta.replaceChildren(...nodes, row, buy, ...extra);
+
+    setPose(0, 0);
+    view.dlg.showModal();
+    enterView();
+  }
+
+  // سحب القطعة بالماوس أو الإصبع لتدويرها
+  view.stage.addEventListener('pointerdown', e => {
+    dragging = true;
+    last = { x: e.clientX, y: e.clientY };
+    view.stage.setPointerCapture(e.pointerId);
+    stopAll();
+    view.obj.style.transition = '';
+    view.stage.classList.add('grabbing');
+  });
+  view.stage.addEventListener('pointermove', e => {
+    if (!dragging || !last) return;
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    last = { x: e.clientX, y: e.clientY };
+    setPose(pose.ry + dx * 0.6, Math.max(-25, Math.min(25, pose.rx - dy * 0.35)));
+  });
+  const releaseView = () => {
+    if (!dragging) return;
+    dragging = false;
+    view.stage.classList.remove('grabbing');
+    setPose(((pose.ry + 180) % 360 + 360) % 360 - 180, pose.rx);   // نختصر الدورات الكاملة
+    springTo(0, 0);
+    idleTimer = setTimeout(startSwing, 1800);
+  };
+  view.stage.addEventListener('pointerup', releaseView);
+  view.stage.addEventListener('pointercancel', releaseView);
+
+  document.getElementById('viewClose').addEventListener('click', () => view.dlg.close());
+  view.dlg.addEventListener('click', e => { if (e.target === view.dlg) view.dlg.close(); });
+  view.dlg.addEventListener('close', () => { stopAll(); dragging = false; });
+
+  // Clear messages instead of a silent blank page
+  if (!cfg) { say('ملف js/config.js مو موجود أو بمكان غلط. لازم يكون داخل مجلد js بجانب index.html.'); return; }
+
+  const load = src => new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = () => no(src);
+    document.head.append(s);
+  });
+  const LIB = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+               'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
+  for (const src of LIB) {
+    if (window.supabase) break;
+    try { await load(src); } catch (e) { console.warn('تعذر تحميل المكتبة من:', e); }
+  }
+  if (!window.supabase) { say('تعذر تحميل مكتبة Supabase (غالباً مشكلة اتصال أو حظر للـ CDN). جرّب شبكة تانية وأعد تحميل الصفحة.'); return; }
+
+  const db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
+  PCSocial.setup(db);   // likes / comments / share counts
+  const chips = document.getElementById('chips');
+  const count = document.getElementById('count');
+  const input = document.getElementById('q');
+  const state = { category: null, term: '', sort: 'new', min: null, max: null, inStock: false, specs: {}, view: 'grid' };
+  let catsList = [];
+
+  // Builds DOM nodes with textContent only: data from the database is never inserted as HTML (prevents XSS).
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // Keep only letters, digits, spaces, dot and hyphen so the text cannot change the filter syntax.
+  function clean(s) {
+    return s.replace(/[^\p{L}\p{N}\s.\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 50);
+  }
+
+  const SK_HTML = '<article class="card sk" aria-hidden="true"><i class="sk-img"></i><i class="sk-l1"></i><i class="sk-l2"></i><i class="sk-l3"></i><div class="sk-row"><i class="sk-p"></i><i class="sk-b"></i></div><i class="sk-btn"></i><i class="sk-bar"></i></article>';
+  function showSkeleton() {
+    grid.setAttribute('aria-busy', 'true');
+    const t = document.createElement('template'); t.innerHTML = SK_HTML.repeat(8);
+    grid.replaceChildren(t.content); count.textContent = '';
+  }
+  function showMsg(text) {
+    grid.removeAttribute('aria-busy');
+    grid.replaceChildren(el('div', 'msg', text));
+    count.textContent = '';
+  }
+
+  function stockStatus(p) {
+    if (p.stock_qty <= 0) return ['نفد', 'out'];
+    if (p.stock_qty <= p.reorder_level) return ['كمية محدودة', 'low'];
+    return ['متوفر', 'ok'];
+  }
+
+  function card(p) {
+    const c = el('article', 'card');
+    // الصورة من القاعدة (image_url)، وإذا فاضية منستخدم صورة احتياطية حسب رقم القطعة (SKU)
+    const imgUrl = safeImg(p.image_url || IMG_BY_SKU[p.sku]);
+    if (imgUrl) {
+      // صورة القطعة: الضغط عليها أو على البطاقة بيفتح العرض بتأثير 3D
+      const ph = el('button', 'ph has-img');
+      ph.type = 'button';
+      ph.setAttribute('aria-label', 'عرض ' + p.name + ' بتأثير 3D');
+      const im = el('img');
+      im.src = imgUrl; im.alt = p.name; im.loading = 'lazy'; im.decoding = 'async';
+      // إذا الصورة ما انحمّلت (مجلد images مو مرفوع أو الاسم غلط) بنعرض المسار حتى نعرف السبب
+      im.addEventListener('error', () => {
+        console.warn('تعذر تحميل الصورة:', imgUrl);
+        im.remove();
+        ph.classList.remove('has-img');
+        ph.append(el('span', 'img-err', 'تعذر تحميل الصورة: ' + imgUrl));
+      });
+      ph.append(im, el('span', 'tag3d', '↻ 3D'));
+      if (p.stock_qty > 0 && p.stock_qty <= p.reorder_level) ph.append(el('span', 'left-badge', 'متبقي ' + p.stock_qty + ' فقط'));
+      ph.addEventListener('click', () => openView(p, imgUrl));
+      c.classList.add('clickable');
+      c.addEventListener('click', e => { if (!e.target.closest('button')) openView(p, imgUrl); });
+      c.append(ph);
+    } else {
+      c.append(el('div', 'ph', 'صورة القطعة'));
+    }
+    if (p.categories && p.categories.name) c.append(el('div', 'cat', p.categories.name));
+    c.append(el('h3', '', p.name));
+
+    const specs = Object.values(p.specs || {}).filter(v => typeof v === 'string' || typeof v === 'number');
+    if (specs.length) {
+      const sp = el('p', 'specs');
+      specs.forEach((v, i) => { if (i) sp.append(' • '); sp.append(el('bdi', '', String(v))); });
+      c.append(sp);
+    }
+
+    const models = (p.product_compatibility || [])
+      .map(x => x.laptop_models)
+      .filter(Boolean)
+      .map(m => ((m.brands && m.brands.name) ? m.brands.name + ' ' : '') + m.model_name);
+    if (models.length) {
+      const cm = el('div', 'compat', 'متوافق مع: ');
+      models.forEach((m, i) => { if (i) cm.append('، '); cm.append(el('bdi', '', m)); });
+      c.append(cm);
+    }
+
+    const [label, cls] = stockStatus(p);
+    const row = el('div', 'row');
+    row.append(el('span', 'price', '$' + Number(p.price).toFixed(2)), el('span', 'badge ' + cls, label));
+    const buy = el('button', 'btn order', cls === 'out' ? 'غير متوفر' : 'أضف إلى السلة');
+    buy.type = 'button';
+    buy.disabled = cls === 'out';
+    buy.addEventListener('click', () => addToCart(p));
+    c.append(row, buy, PCSocial.bar(p));
+    return c;
+  }
+
+  // نجيب كل القطع مرة وحدة، وبعدين الأقسام والبحث بيفلتروا محلياً (بدون انتظار الشبكة)
+  let allProducts = null, fetching = null;
+  async function fetchProducts() {
+    const { data, error } = await db.from('products')
+      .select('id,sku,name,description,image_url,specs,price,stock_qty,reorder_level,category_id,categories(name),product_compatibility(laptop_models(model_name,brands(name)))')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (error) { console.error(error); return null; }
+    return data;
+  }
+
+  function matches(p, term) {
+    const t = term.toLowerCase();
+    if ((p.name || '').toLowerCase().includes(t) || (p.sku || '').toLowerCase().includes(t)) return true;
+    return (p.product_compatibility || []).some(l => {
+      const lm = l.laptop_models;
+      return lm && ((lm.model_name || '').toLowerCase().includes(t) || ((lm.brands && lm.brands.name) || '').toLowerCase().includes(t));
+    });
+  }
+
+  // ---------- المواصفات كفلاتر جانبية (بتنبني تلقائياً من specs المنتجات) ----------
+  const SPEC_LABELS = {
+    vram: 'ذاكرة الكرت', chip: 'المعالج الرسومي', capacity: 'السعة', type: 'النوع', kit: 'التشكيلة',
+    voltage: 'الفولت', size: 'الحجم', layout: 'توزيع المفاتيح', backlit: 'إضاءة خلفية', resolution: 'الدقة',
+    connector: 'نوع الوصلة', touch: 'شاشة لمس', cores: 'عدد الأنوية', socket: 'القاعدة (Socket)', speed: 'السرعة',
+    interface: 'الواجهة', wattage: 'الاستطاعة', color: 'اللون', panel: 'اللوح الجانبي', brand: 'الماركة', connection: 'الاتصال', dpi: 'الدقة (DPI)'
+  };
+  const fmtSpec = v => v === true ? 'نعم' : v === false ? 'لا' : String(v);
+  let specKey = null;
+
+  function baseList() {
+    return allProducts.filter(p => (!state.category || p.category_id === state.category) && (!state.term || matches(p, state.term)));
+  }
+
+  function buildSpecFilters(base) {
+    const key = state.category + '|' + state.term;
+    if (key === specKey) return;
+    specKey = key; state.specs = {};
+    const keys = new Map();
+    base.forEach(p => Object.entries(p.specs || {}).forEach(([k, v]) => {
+      if (!['string', 'number', 'boolean'].includes(typeof v)) return;
+      if (!keys.has(k)) keys.set(k, new Map());
+      const m = keys.get(k), val = fmtSpec(v);
+      m.set(val, (m.get(val) || 0) + 1);
+    }));
+    const groups = [];
+    keys.forEach((m, k) => {
+      const total = [...m.values()].reduce((a, b) => a + b, 0);
+      if (total < 2 || m.size < 2 || m.size > 10) return;
+      const fs = el('fieldset', 'fgroup');
+      fs.append(el('legend', '', SPEC_LABELS[k] || k));
+      [...m.entries()].sort((a, b) => b[1] - a[1]).forEach(([val, n]) => {
+        const lb = el('label', 'fchk');
+        const cb = document.createElement('input'); cb.type = 'checkbox';
+        cb.addEventListener('change', () => {
+          const set = state.specs[k] || (state.specs[k] = new Set());
+          if (cb.checked) set.add(val); else set.delete(val);
+          renderProducts();
+        });
+        lb.append(cb, el('bdi', '', val), el('span', 'c', String(n)));
+        fs.append(lb);
+      });
+      groups.push(fs);
+    });
+    document.getElementById('specGroups').replaceChildren(...groups);
+  }
+
+  // شارات الفلاتر المفعّلة (كل شارة بتنشال بضغطة)
+  function drawActive() {
+    const pills = [];
+    const add = (label, undo) => {
+      const b = el('button', 'pill'); b.type = 'button';
+      b.append(el('span', '', '×'), el('span', '', label));
+      b.setAttribute('aria-label', 'إزالة الفلتر: ' + label);
+      b.addEventListener('click', () => { undo(); syncControls(); drawChips(catsList); renderProducts(); });
+      pills.push(b);
+    };
+    if (state.category) { const c = catsList.find(x => x.id === state.category); add(c ? c.name : 'القسم', () => { state.category = null; }); }
+    if (state.term) add('بحث: ' + state.term, () => { state.term = ''; input.value = ''; });
+    if (state.min !== null) add('من $' + state.min, () => { state.min = null; });
+    if (state.max !== null) add('إلى $' + state.max, () => { state.max = null; });
+    if (state.inStock) add('متوفر فقط', () => { state.inStock = false; });
+    Object.entries(state.specs).forEach(([k, set]) => set.forEach(v =>
+      add((SPEC_LABELS[k] || k) + ': ' + v, () => { set.delete(v); document.querySelectorAll('#specGroups .fgroup').forEach(g => {
+        if (g.querySelector('legend').textContent === (SPEC_LABELS[k] || k)) g.querySelectorAll('label').forEach(l => { if (l.querySelector('bdi').textContent === v) l.querySelector('input').checked = false; });
+      }); })));
+    document.getElementById('activeF').replaceChildren(...pills);
+  }
+  function syncControls() {
+    document.getElementById('fMin').value = state.min === null ? '' : state.min;
+    document.getElementById('fMax').value = state.max === null ? '' : state.max;
+    document.getElementById('fStock').checked = state.inStock;
+  }
+
+  function renderProducts() {
+    const base = baseList();
+    buildSpecFilters(base);
+    let list = base.filter(p =>
+      (!state.inStock || p.stock_qty > 0) &&
+      (state.min === null || Number(p.price) >= state.min) && (state.max === null || Number(p.price) <= state.max) &&
+      Object.entries(state.specs).every(([k, set]) => !set.size || set.has(fmtSpec((p.specs || {})[k]))));
+    if (state.sort === 'asc') list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
+    else if (state.sort === 'desc') list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+    grid.removeAttribute('aria-busy');
+    grid.classList.toggle('list', state.view === 'list');
+    drawActive();
+    if (!list.length) { showMsg('ما لقينا قطع مطابقة. جرّب رقم الموديل أو رقم القطعة بشكل مختلف.'); count.textContent = '0 منتج'; return; }
+    count.textContent = list.length + ' منتج';
+    grid.replaceChildren(...list.map(card));
+    revealCards();
+  }
+
+  // نخزّن آخر قائمة قطع بالمتصفح: الزيارة التالية بتظهر فوراً حتى لو النت ضعيف، وبنحدّثها بالخلفية
+  const PCACHE = 'labpart_products_v1';
+  function readCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(PCACHE));
+      if (c && typeof c.t === 'number' && Array.isArray(c.d) && c.d.every(p => p && typeof p === 'object' && typeof p.name === 'string')) return c;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function writeCache(d) { try { localStorage.setItem(PCACHE, JSON.stringify({ t: Date.now(), d })); } catch (e) { /* storage full or blocked */ } }
+  async function loadProducts(force) {
+    if (!allProducts && !force) {
+      const c = readCache();
+      if (c) {
+        allProducts = c.d; drawChips(catsList); renderProducts();
+        if (Date.now() - c.t < 60000) return;            // أقل من دقيقة: كافي
+        fetching = fetching || fetchProducts().finally(() => { fetching = null; });
+        const fresh = await fetching;
+        if (fresh) {
+          writeCache(fresh);
+          if (JSON.stringify(fresh) !== JSON.stringify(allProducts)) { allProducts = fresh; drawChips(catsList); renderProducts(); }
+        }
+        return;
+      }
+    }
+    if (!allProducts || force) {
+      showSkeleton();
+      fetching = fetching || fetchProducts().finally(() => { fetching = null; });
+      const data = await fetching;
+      if (!data) { showMsg('تعذر تحميل القطع. تأكد من الاتصال وأعد المحاولة.'); return; }
+      allProducts = data; writeCache(data);
+      drawChips(catsList);
+    }
+    renderProducts();
+  }
+
+  // ---------- أيقونات الأقسام (SVG بسيطة، بتنختار حسب اسم القسم) ----------
+  const ICONS = {
+    all: ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
+    cpu: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4'],
+    gpu: ['M3 8h16v8H3z', 'M19 10h2v4h-2z', 'M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0', 'M5 16v3M9 16v3'],
+    ram: ['M3 8h18v7H3z', 'M6 8v7M10 8v7M14 8v7M18 8v7', 'M5 15v2M9 15v2M13 15v2M17 15v2'],
+    storage: ['M4 6h16v12H4z', 'M7 15h4', 'M17 14.5h.01'],
+    case: ['M7 3h10v18H7z', 'M10 7h4M10 10h4', 'M12 17h.01'],
+    monitor: ['M3 5h18v11H3z', 'M9 20h6M12 16v4'],
+    mouse: ['M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5z', 'M12 3v6'],
+    keyboard: ['M2 7h20v10H2z', 'M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10'],
+    headset: ['M4 14v-2a8 8 0 0 1 16 0v2', 'M4 14h3v5H4zM17 14h3v5h-3z'],
+    battery: ['M3 8h15v8H3z', 'M21 11v2'],
+    user: ['M12 8m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', 'M4 21a8 8 0 0 1 16 0'],
+    chev: ['M6 9l6 6 6-6'],
+    box: ['M12 3l8 4.5v9L12 21l-8-4.5v-9z', 'M12 12l8-4.5M12 12v9M12 12L4 7.5']
+  };
+  function iconKey(name) {
+    const n = String(name).toLowerCase();
+    if (/معالج|cpu/.test(n)) return 'cpu';
+    if (/كروت|gpu/.test(n)) return 'gpu';
+    if (/شاش/.test(n)) return 'monitor';
+    if (/ram|رام|ذاكرة/.test(n)) return 'ram';
+    if (/ssd|تخزين|هارد/.test(n)) return 'storage';
+    if (/كيس|هيكل|case/.test(n)) return 'case';
+    if (/ماوس|mouse/.test(n)) return 'mouse';
+    if (/كيبورد|keyboard/.test(n)) return 'keyboard';
+    if (/سماع|headset/.test(n)) return 'headset';
+    if (/بطار|شاحن/.test(n)) return 'battery';
+    return 'box';
+  }
+  function svgIcon(key) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    (ICONS[key] || ICONS.box).forEach(d => { const pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', d); svg.append(pa); });
+    return svg;
+  }
+
+  function drawChips(cats) {
+    const counts = {};
+    (allProducts || []).forEach(p => { counts[p.category_id] = (counts[p.category_id] || 0) + 1; });
+    const make = (label, id, n) => {
+      const b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.category === id));
+      b.append(svgIcon(id === null ? 'all' : iconKey(label)), el('span', '', label));
+      if (allProducts) b.append(el('span', 'n', String(n)));
+      b.addEventListener('click', () => {
+        state.category = id; drawChips(cats); loadProducts();
+        springChip(chips.querySelector('.chip[aria-pressed="true"]'), [0.85, 1]);
+      });
+      return b;
+    };
+    chips.replaceChildren(make('الكل', null, (allProducts || []).length), ...cats.map(c => make(c.name, c.id, counts[c.id] || 0)));
+  }
+
+  let session = null, role = null;
+  function drawAuth() {
+    const box = document.getElementById('auth');
+    const det = el('details', 'acct');
+    const sum = el('summary', 'iconbtn');
+    sum.setAttribute('aria-label', 'الحساب'); sum.title = 'الحساب';
+    sum.append(svgIcon('user'), svgIcon('chev'));
+    const menu = el('div', 'menu');
+    if (session) {
+      menu.append(el('div', 'who', session.user.email));
+      if (['admin', 'sales', 'warehouse'].includes(role)) { const ad = el('a', '', 'لوحة الإدارة'); ad.href = 'admin.html'; menu.append(ad); }
+      const mine = el('a', '', 'طلباتي'); mine.href = 'orders.html'; menu.append(mine);
+      const out = el('button', '', 'تسجيل الخروج'); out.type = 'button';
+      out.addEventListener('click', () => db.auth.signOut());
+      menu.append(out);
+    } else {
+      const a = el('a', '', 'تسجيل الدخول'); a.href = 'login.html?next=index.html'; menu.append(a);
+    }
+    det.append(sum, menu);
+    box.replaceChildren(det);
+  }
+  // إغلاق قائمة الحساب بالضغط خارجها أو بـ Escape
+  document.addEventListener('click', e => { const d = document.querySelector('.acct[open]'); if (d && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.querySelector('.acct[open]'); if (d) { d.open = false; d.querySelector('summary').focus(); } } });
+  // دور المستخدم (لإظهار رابط لوحة الإدارة للموظفين فقط). الصلاحية الحقيقية بقاعدة البيانات (RLS).
+  async function loadRole() {
+    if (!session) return;
+    try {
+      const { data } = await db.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
+      role = data ? data.role : null;
+      drawAuth();
+    } catch (e) { console.warn(e); }
+  }
+  async function setupAuth() {
+    try {
+      const { data } = await db.auth.getSession();
+      session = data.session;
+    } catch (e) { console.error(e); }
+    drawAuth();
+    loadRole();
+    db.auth.onAuthStateChange((_event, s) => { session = s; role = null; drawAuth(); loadRole(); });
+  }
+  // ---------- Cart: stores product id + quantity ONLY. Prices always come from the database. ----------
+  const CART_KEY = 'labpart_cart';
+  const MAX_QTY = 10;
+  const cartBtn = document.getElementById('cartBtn');
+  const dlg = document.getElementById('cartDlg');
+  const cartBody = document.getElementById('cartBody');
+
+  // localStorage can be edited by the user, so every value is validated when loaded
+  function loadCart() {
+    const out = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+      for (const [k, v] of Object.entries(raw)) {
+        const id = Number(k), q = Number(v);
+        if (Number.isInteger(id) && id > 0 && Number.isInteger(q) && q >= 1 && q <= MAX_QTY) out[id] = q;
+      }
+    } catch (e) { /* blocked or corrupted storage: start with an empty cart */ }
+    return out;
+  }
+  let cart = loadCart();
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { console.warn(e); }
+    const n = Object.values(cart).reduce((a, b) => a + b, 0);
+    const cc = document.getElementById('cartCount'); cc.textContent = String(n); cc.dataset.n = String(n);
+    cartBtn.setAttribute('aria-label', 'السلة (' + n + ' قطعة)');
+  }
+
+  function addToCart(p) {
+    cart[p.id] = Math.min(MAX_QTY, (cart[p.id] || 0) + 1);
+    saveCart();
+    document.getElementById('toast').textContent = 'تمت إضافة «' + p.name + '» للسلة.';
+  }
+
+  function qbtn(label, aria, fn) {
+    const b = el('button', 'qbtn', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', aria);
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function changeQty(id, d) {
+    const q = (cart[id] || 0) + d;
+    if (q < 1) delete cart[id]; else cart[id] = Math.min(MAX_QTY, q);
+    saveCart();
+    renderCart();
+  }
+
+  async function renderCart() {
+    const ids = Object.keys(cart).map(Number);
+    if (!ids.length) { cartBody.replaceChildren(el('p', 'msgline', 'السلة فاضية.')); return; }
+    cartBody.replaceChildren(el('p', 'msgline', 'جاري التحميل...'));
+
+    const { data, error } = await db.from('products').select('id,name,price').eq('is_active', true).in('id', ids);
+    if (error) { console.error(error); cartBody.replaceChildren(el('p', 'msgline', 'تعذر تحميل السلة.')); return; }
+
+    // remove items that are no longer sold
+    const found = new Set(data.map(r => r.id));
+    ids.forEach(id => { if (!found.has(id)) delete cart[id]; });
+    saveCart();
+    if (!data.length) { cartBody.replaceChildren(el('p', 'msgline', 'السلة فاضية.')); return; }
+
+    let total = 0;
+    const lines = data.map(r => {
+      const q = cart[r.id];
+      total += Number(r.price) * q;
+      const info = el('div');
+      info.append(el('strong', '', r.name), el('div', 'cat', '$' + Number(r.price).toFixed(2)));
+      const ctl = el('div', 'qty');
+      ctl.append(qbtn('−', 'تقليل الكمية', () => changeQty(r.id, -1)), el('span', '', String(q)), qbtn('+', 'زيادة الكمية', () => changeQty(r.id, 1)));
+      const line = el('div', 'line');
+      line.append(info, ctl);
+      return line;
+    });
+
+    const totalRow = el('div', 'total');
+    totalRow.append(el('span', '', 'المجموع'), el('span', '', '$' + total.toFixed(2)));
+    const go = el('button', 'btn', 'إتمام الطلب');
+    go.type = 'button';
+    go.style.width = '100%';
+    go.addEventListener('click', checkout);
+    const tail = [];
+    const msg = 'السلام عليكم، بدي أطلب:\n' + data.map(r => '- ' + r.name + ' × ' + cart[r.id]).join('\n') + '\nالمجموع: $' + total.toFixed(2);
+    const wl = waLink(msg);
+    if (wl) { const w = el('a', 'wa-btn', 'أو أرسل الطلب عبر واتساب'); w.href = wl; w.target = '_blank'; w.rel = 'noopener noreferrer'; w.style.marginTop = '8px'; tail.push(w); }
+    cartBody.replaceChildren(...lines, totalRow, el('p', 'cat', 'المجموع للعرض فقط. السعر النهائي بيتحسب من قاعدة البيانات عند إرسال الطلب.'), go, ...tail);
+  }
+
+  async function checkout() {
+    if (!session) { location.href = 'login.html?next=index.html'; return; }
+
+    let prefill = { full_name: '', phone: '' };
+    try {
+      const { data } = await db.from('profiles').select('full_name,phone').eq('id', session.user.id).maybeSingle();
+      if (data) prefill = data;
+    } catch (e) { console.warn(e); }
+
+    const form = el('form', 'co');
+    form.noValidate = true;
+    const field = (label, id, tag, val, attrs) => {
+      const wrap = el('div');
+      const lb = el('label', '', label);
+      lb.htmlFor = id;
+      const inp = el(tag);
+      inp.id = id;
+      inp.value = val || '';
+      Object.entries(attrs || {}).forEach(([k, v]) => inp.setAttribute(k, v));
+      wrap.append(lb, inp);
+      return wrap;
+    };
+    const err = el('p', 'co-err');
+    err.setAttribute('role', 'alert');
+    const send = el('button', 'btn', 'إرسال الطلب');
+    send.type = 'submit';
+    send.style.width = '100%';
+    const back = el('button', 'link dark', 'رجوع للسلة');
+    back.type = 'button';
+    back.addEventListener('click', renderCart);
+    form.append(
+      field('الاسم', 'coName', 'input', prefill.full_name, { maxlength: 100, autocomplete: 'name' }),
+      field('رقم الهاتف', 'coPhone', 'input', prefill.phone, { maxlength: 20, autocomplete: 'tel', inputmode: 'tel' }),
+      field('العنوان', 'coAddr', 'textarea', '', { maxlength: 300, rows: 2 }),
+      field('ملاحظات (اختياري)', 'coNotes', 'textarea', '', { maxlength: 500, rows: 2 }),
+      err, send, back
+    );
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = form.querySelector('#coName').value.trim();
+      const phone = form.querySelector('#coPhone').value.trim();
+      const addr = form.querySelector('#coAddr').value.trim();
+      const notes = form.querySelector('#coNotes').value.trim();
+      // Quick checks for convenience only. The real validation happens inside create_order.
+      if (name.length < 2) { err.textContent = 'اكتب اسمك (حرفين على الأقل).'; return; }
+      if (!/^[+\d][\d\s\-]{5,19}$/.test(phone)) { err.textContent = 'رقم الهاتف غير صحيح.'; return; }
+      if (addr.length < 5) { err.textContent = 'اكتب العنوان بشكل أوضح.'; return; }
+
+      send.disabled = true;
+      err.textContent = '';
+      try {
+        const items = Object.entries(cart).map(([id, qty]) => ({ product_id: Number(id), qty }));
+        const { data, error } = await db.rpc('create_order', {
+          p_items: items, p_name: name, p_phone: phone, p_address: addr, p_notes: notes || null
+        });
+        if (error) {
+          console.error(error);
+          const m = error.message || '';
+          err.textContent = m.includes('Not enough stock') ? 'الكمية المطلوبة غير متوفرة حالياً. عدّل الكمية.'
+            : m.includes('not available') ? 'إحدى القطع غير متوفرة حالياً.'
+            : m.includes('Login required') ? 'سجّل دخولك أولاً.'
+            : m.includes('Too many orders') ? 'وصلت للحد الأقصى من الطلبات بالساعة. جرّب لاحقاً.'
+            : 'تعذر إرسال الطلب. حاول مرة تانية.';
+          return;
+        }
+        cart = {};
+        saveCart();
+        allProducts = null; // المخزون تغيّر: نجيب القطع من جديد بالمرة الجاية
+        cartBody.replaceChildren(el('p', 'ok', 'تم إرسال طلبك رقم #' + data + '. رح نتواصل معك قريباً.'));
+      } catch (x) {
+        console.error(x);
+        err.textContent = 'تعذر الاتصال. حاول مرة تانية.';
+      } finally {
+        send.disabled = false;
+      }
+    });
+    cartBody.replaceChildren(form);
+  }
+
+  async function init() {
+    saveCart();
+    cartBtn.addEventListener('click', () => { dlg.showModal(); renderCart(); });
+    // تكبير ناعم (spring) لما الماوس يمرّ على القسم
+    chips.addEventListener('pointerover', e => {
+      const c = e.target.closest('.chip');
+      if (c && e.pointerType === 'mouse' && !c.contains(e.relatedTarget)) springChip(c, 1.06, true);
+    });
+    chips.addEventListener('pointerout', e => {
+      const c = e.target.closest('.chip');
+      if (c && e.pointerType === 'mouse' && !c.contains(e.relatedTarget)) springChip(c, 1, false);
+    });
+    document.getElementById('cartClose').addEventListener('click', () => dlg.close());
+    // الفلاتر والترتيب وطريقة العرض: كلها محلية (بدون انتظار الشبكة)
+    const fSort = document.getElementById('fSort'), fMin = document.getElementById('fMin'),
+          fMax = document.getElementById('fMax'), fStock = document.getElementById('fStock');
+    const num = v => { const n = parseFloat(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+    const applyFilters = () => {
+      state.sort = fSort.value; state.min = num(fMin.value); state.max = num(fMax.value); state.inStock = fStock.checked;
+      if (allProducts) renderProducts();
+    };
+    [fSort, fStock].forEach(n => n.addEventListener('change', applyFilters));
+    [fMin, fMax].forEach(n => n.addEventListener('input', applyFilters));
+    document.getElementById('fReset').addEventListener('click', () => {
+      state.category = null; state.term = ''; input.value = ''; state.min = null; state.max = null; state.inStock = false;
+      specKey = null; fSort.value = 'new'; state.sort = 'new'; syncControls(); drawChips(catsList);
+      if (allProducts) renderProducts();
+    });
+    const vList = document.getElementById('vList'), vGrid = document.getElementById('vGrid');
+    const setView = v => {
+      state.view = v; vList.setAttribute('aria-pressed', String(v === 'list')); vGrid.setAttribute('aria-pressed', String(v === 'grid'));
+      grid.classList.toggle('list', v === 'list');
+    };
+    vList.addEventListener('click', () => setView('list'));
+    vGrid.addEventListener('click', () => setView('grid'));
+    // الفلاتر مفتوحة على الشاشة الكبيرة ومطويّة على الموبايل
+    if (matchMedia('(max-width: 860px)').matches) document.getElementById('side').open = false;
+    // صور الكيسات: إذا ملف الـ PNG مو مرفوع منستخدم صورة الـ JPG الموجودة بمجلد images
+    const CASE_FALLBACK = { 'images/case-black.png': 'images/case-black.jpg', 'images/case-white.png': 'images/case-white.jpg' };
+    document.querySelectorAll('.pcx-spin img').forEach(im => {
+      const fix = () => { const fb = CASE_FALLBACK[im.getAttribute('src')]; if (fb) { console.warn('ملف الصورة مو موجود، منستخدم البديل:', fb); im.classList.add('plate'); im.src = fb; } };
+      im.addEventListener('error', fix);
+      if (im.complete && im.naturalWidth === 0) fix();
+    });
+    // ميلان 3D خفيف يتبع الماوس فوق معرض الكيسات (على الشاشات اللي فيها ماوس بس)
+    (() => {
+      const stage = document.querySelector('.pcx-stage');
+      if (!stage || !matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const spins = stage.querySelectorAll('.pcx-spin');
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        stage.classList.add('tilt');
+        spins.forEach(el => { el.style.transform = 'rotateY(' + (x * 34) + 'deg) rotateX(' + (-y * 10) + 'deg)'; });
+      });
+      stage.addEventListener('pointerleave', () => {
+        stage.classList.remove('tilt');
+        spins.forEach(el => { el.style.transform = ''; });
+      });
+    })();
+    // زر "تسوّق الكيسات": بيفلتر على قسم الكيسات إذا موجود
+    document.getElementById('shopCases').addEventListener('click', () => {
+      const c = catsList.find(x => /كيس|هيكل/.test(x.name));
+      if (c) { state.category = c.id; drawChips(catsList); if (allProducts) renderProducts(); }
+    });
+    setupWhatsApp();
+    await setupAuth();
+    const productsReady = loadProducts();
+    const { data, error } = await db.from('categories').select('id,name').order('id');
+    if (error) console.error(error);
+    catsList = data || [];
+    drawChips(catsList);
+    await productsReady;
+    drawChips(catsList);
+    // رابط index.html#cart (من صفحة القطعة) بيفتح السلة مباشرة
+    if (location.hash === '#cart') { dlg.showModal(); renderCart(); }
+  }
+
+  document.getElementById('searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.term = clean(input.value);
+    loadProducts();
+  });
+
+  init();
+})();
+</script>
+<script src="js/footer.js" defer></script>
+</body>
+</html>

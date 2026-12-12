@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="تعرّف على PC Part: متجر قطع كمبيوتر، شو منبيع، كيف تطلب، وكيف تتواصل معنا.">
+<title>PC PART | من نحن وتواصل معنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* نفس ألوان الموقع (أسود + برتقالي جمري + كريمي) */
+:root{
+  --bg:#0A0A0A; --card:#141210; --card-2:#1D1A17; --line:#2B2622;
+  --ember:#F25C0A; --ember-dark:#D94E05; --ember-deep:#7A2D06; --ember-light:#FF9A3B; --on-ember:#0A0A0A;
+  --title:#F4EFE6; --text:#E6E0D5; --muted:#C4B8A9; --hero-sub:#A89C8D;
+  --radius-card:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.8;color:var(--text);background:var(--bg)}
+a{color:var(--ember-light)}
+:focus-visible{outline:3px solid var(--ember-light);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-size:24px;font-weight:700;color:var(--title);text-decoration:none}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.back{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid #3A332D;border-radius:10px;color:var(--title);text-decoration:none}
+.back:hover{border-color:var(--ember);color:var(--ember-light)}
+.hero{background:radial-gradient(700px 260px at 90% -30%,rgba(242,92,10,.22) 0%,transparent 65%),var(--bg);padding:28px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,5vw,40px);line-height:1.2;color:var(--title)}
+.hero h1 span{color:var(--ember)}
+.hero p{margin:0;color:var(--hero-sub)}
+main{padding:20px 0 56px}
+
+/* تنبيه المسودة: احذف الـ div الي id=draft قبل النشر */
+.draft{margin:0 0 22px;padding:14px 16px;border:1px dashed var(--ember);border-radius:14px;background:rgba(242,92,10,.08);color:var(--ember-light);font-size:15px}
+/* القيم القابلة للتعديل: شيل وسم <mark class="fill"> بعد ما تثبّت القيمة */
+mark.fill{background:rgba(242,92,10,.22);color:var(--ember-light);padding:1px 7px;border-radius:7px;font-weight:700}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px}
+.toc a:hover{border-color:var(--ember);color:var(--ember-light)}
+
+section.p{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:16px;scroll-margin-top:16px}
+section.p h2{margin:0 0 10px;font-size:22px;line-height:1.35;color:var(--title)}
+section.p h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-inline-end:10px;vertical-align:middle}
+section.p p{margin:0 0 10px}
+section.p ul,section.p ol{margin:0 0 4px;padding-inline-start:22px}
+section.p li{margin-bottom:6px}
+section.p li::marker{color:var(--ember)}
+.tablewrap{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);color:var(--title);font-weight:700}
+tr:last-child td{border-bottom:0}
+.note{color:var(--hero-sub);font-size:14px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ember);color:var(--on-ember);font-weight:700;text-decoration:none}
+.cta:hover{background:var(--ember-dark)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--hero-sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (max-width:520px){section.p{padding:16px}}
+.hdr{display:flex;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">PC Part<small>متجر قطع الكمبيوتر</small></a>
+    <div class="hdr"><a class="back" href="index.html">رجوع للمتجر</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>من <span>نحن</span> وتواصل معنا</h1>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="p" id="about">
+    <h2>من نحن</h2>
+    <p><strong>PC Part</strong> متجر لقطع الكمبيوتر: كروت شاشة، معالجات، ذاكرة، كيسات، بطاريات، شاشات، ملحقات وغيرها. هدفنا تلاقي القطعة المناسبة لجهازك بسعر واضح وبدون تعقيد.</p>
+    <p><mark class="fill">أضف هنا نبذة قصيرة عن متجرك: من وين، من أي سنة، وشو بيميّزك.</mark></p>
+  </section>
+
+  <section class="p" id="how">
+    <h2>كيف تطلب</h2>
+    <ol>
+      <li>تصفّح المتجر واختار القطع وأضفها للسلة.</li>
+      <li>سجّل دخولك وأرسل الطلب.</li>
+      <li>منتواصل معك لتأكيد التوفر والسعر والتوصيل، والدفع عند الاستلام فقط.</li>
+    </ol>
+    <p>التفاصيل بصفحة <a href="shipping-delivery.html">الشحن والتوصيل</a> وصفحة <a href="warranty-returns.html">الضمان والاسترجاع</a>.</p>
+  </section>
+
+  <section class="p" id="contact">
+    <h2>تواصل معنا</h2>
+    <ul>
+      <li>العنوان: <mark class="fill">أضف عنوان المحل</mark></li>
+      <li>ساعات العمل: <mark class="fill">أضف ساعات العمل</mark></li>
+    </ul>
+    <p><a class="cta" id="waLink" href="index.html" hidden>تواصل عبر واتساب</a></p>
+  </section>
+
+</main>
+
+<script src="js/demo-db.js"></script>
+<script src="js/config.js"></script>
+<script src="js/menu.js"></script>
+<script>
+  // رابط واتساب: الرقم من js/config.js (WHATSAPP_NUMBER)، وإذا فاضي الزر بيضل مخفي
+  (function () {
+    var n = String(((window.LABPART_CONFIG || {}).WHATSAPP_NUMBER) || '');
+    if (!/^\d{8,15}$/.test(n)) return;
+    var a = document.getElementById('waLink');
+    a.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent('مرحبا، عندي استفسار عن متجر PC Part');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.hidden = false;
+  })();
+</script>
+<script src="js/footer.js" defer></script>
+</body>
+</html>

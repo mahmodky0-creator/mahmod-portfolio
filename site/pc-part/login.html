@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex,nofollow">
+<title>PC PART | تسجيل الدخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --amber: #F25C0A; --bg: #0A0A0A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: #F4EFE6;
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    gap: 60px; flex-wrap: wrap; padding: 24px;
+    overflow: hidden; position: relative;
+    transition: background 0.6s;
+  }
+  /* توهّج الخلفية لما تنور اللمبة */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 25% 45%, rgba(242,92,10,.28), transparent 55%);
+    opacity: 0; transition: opacity .6s;
+  }
+  body.on::before { opacity: 1; }
+
+  /* ---------- اللمبة ---------- */
+  .lamp { width: 260px; position: relative; z-index: 1; }
+  .lamp svg { width: 100%; overflow: visible; }
+  .cone { opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .cone-m { display: none; }
+  .bulb { fill: #3a3a3a; transition: fill .4s, filter .4s; }
+  body.on .cone { opacity: 1; }
+  body.on .bulb { fill: #FFC48A; filter: drop-shadow(0 0 14px #FF7A1F); }
+  .chain { transition: transform .15s; cursor: pointer; }
+  .chain:active { transform: translateY(10px); }
+  .hint { direction: rtl; text-align: center; font-size: 14px; color: #A89C8D; margin-top: 8px; letter-spacing: .02em; }
+
+  /* ---------- كرت تسجيل الدخول ---------- */
+  .card {
+    width: 330px; padding: 28px; border-radius: 16px;
+    background: #141210; border: 1px solid #2B2622;
+    position: relative; z-index: 1;
+    opacity: .25; filter: blur(1.5px) brightness(.5);
+    transition: opacity .6s, filter .6s, box-shadow .6s;
+  }
+  body.on .card {
+    opacity: 1; filter: none;
+    box-shadow: 0 0 60px rgba(242,92,10,.12);
+  }
+  .tag { font-size: 12px; letter-spacing: 2px; direction: ltr; text-align: right; color: var(--amber); margin-bottom: 10px; }
+  h1 { font-weight: 700; font-size: 32px; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #978B7E; margin-bottom: 20px; }
+  label { display: block; font-size: 14px; color: #B8AB9B; margin: 14px 0 6px; }
+  input[type=text], input[type=email], input[type=password] {
+    font-family: inherit; font-size: 16px;
+    width: 100%; padding: 11px 12px; border-radius: 8px;
+    background: #0D0B0A; border: 1px solid #2B2622; color: #F4EFE6; outline: none;
+  }
+  input:focus { border-color: var(--amber); }
+  .row { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-size: 14px; color: #A89C8D; }
+  button.signin {
+    font-family: inherit; font-size: 16px;
+    width: 100%; padding: 12px; border: 0; border-radius: 8px; cursor: pointer;
+    background: var(--amber); color: #0A0A0A; font-weight: 600;
+    transition: transform .1s, filter .2s;
+  }
+  button.signin:hover { filter: brightness(1.1); }
+  button.signin:active { transform: scale(.98); }
+
+  /* ---------- الموبايل: اللمبة فوق والضوء ينزل على الجدول ---------- */
+  @media (max-width: 760px) {
+    body {
+      flex-direction: column; flex-wrap: nowrap; gap: 20px;
+      justify-content: flex-start; overflow-x: hidden; overflow-y: auto;
+    }
+    body::before {
+      background: radial-gradient(ellipse at 50% 55%, rgba(242,92,10,.25), transparent 60%);
+    }
+    .lamp { z-index: 2; }          /* الضوء يطلع فوق الكرت */
+    .cone-d { display: none; }
+    .cone-m { display: block; }
+    .card { width: 100%; max-width: 340px; }
+    body.on .card {
+      box-shadow: 0 0 70px rgba(242,92,10,.22), inset 0 0 40px rgba(242,92,10,.06);
+      border-color: #7A2D06;
+    }
+  }
+.err { min-height: 20px; margin: 10px 0 10px; font-size: 14px; color: #FF7A66; }
+  .err.ok { color: #FF9A3B; }
+  button.link { background: none; border: 0; color: var(--amber); cursor: pointer; font-size: 14px; padding: 4px; font-family: inherit; text-decoration: underline; }
+  .switch { margin-top: 14px; font-size: 14px; color: #A89C8D; text-align: center; }
+  .back { display: block; margin-top: 10px; text-align: center; font-size: 14px; color: #978B7E; }
+  button.signin:disabled { opacity: .6; cursor: wait; }
+  .chain:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { body, body::before, .card, .bulb, .cone { transition: none; } }
+</style>
+</head>
+<body dir="ltr">
+
+<div class="lamp" id="lamp">
+  <svg viewBox="0 0 260 340">
+    <defs>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#FF9A3B" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#FF9A3B" stop-opacity="0"/>
+      </linearGradient>
+      <!-- للموبايل: ضوء نازل لتحت -->
+      <linearGradient id="beamDown" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF9A3B" stop-opacity=".6"/>
+        <stop offset=".7" stop-color="#FF9A3B" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#FF9A3B" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- مخروط الضوء: للكمبيوتر (جنب) وللموبايل (لتحت على الجدول) -->
+    <polygon class="cone cone-d" points="120,110 520,-60 520,420" fill="url(#beam)"/>
+    <polygon class="cone cone-m" points="130,130 -70,780 330,780" fill="url(#beamDown)"/>
+    <!-- القاعدة -->
+    <ellipse cx="90" cy="318" rx="55" ry="12" fill="#1c1c1c"/>
+    <ellipse cx="90" cy="312" rx="40" ry="9" fill="#2a2a2a"/>
+    <!-- الذراع -->
+    <line x1="90" y1="310" x2="70" y2="215" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+    <line x1="70" y1="215" x2="125" y2="120" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="70" cy="215" r="9" fill="#D94E05"/>
+    <!-- الغطاء -->
+    <path d="M70 120 Q125 40 190 120 Z" fill="#181818" stroke="#2c2c2c"/>
+    <ellipse cx="130" cy="120" rx="60" ry="9" fill="#FF9A3B" opacity=".85"/>
+    <!-- اللمبة -->
+    <circle class="bulb" cx="130" cy="124" r="11"/>
+    <!-- السلسلة -->
+    <g class="chain" id="chain">
+      <!-- منطقة ضغط شفافة أعرض حتى يسهل الضغط على الخيط -->
+      <rect x="160" y="120" width="30" height="105" fill="transparent"/>
+      <line x1="175" y1="120" x2="175" y2="200" stroke="#F25C0A" stroke-width="2.5"/>
+      <circle cx="175" cy="208" r="9" fill="#F25C0A"/>
+    </g>
+  </svg>
+  <div class="hint">اسحب الخيط لتحت</div>
+</div>
+
+<form class="card" id="card" novalidate dir="rtl" lang="ar">
+  <div class="tag">PC Part</div>
+  <h1 id="title">أهلاً بك</h1>
+  <div class="sub" id="sub">سجّل دخولك لتكمل طلبك</div>
+
+  <div id="nameRow" hidden>
+    <label for="fullName">الاسم الكامل</label>
+    <input type="text" id="fullName" autocomplete="name" maxlength="100" placeholder="اسمك">
+  </div>
+
+  <label for="email">البريد الإلكتروني</label>
+  <input type="email" id="email" dir="ltr" style="text-align:right" autocomplete="email" maxlength="120" placeholder="you@example.com">
+
+  <div id="pwRow">
+    <label for="password">كلمة المرور</label>
+    <input type="password" id="password" dir="ltr" style="text-align:right" autocomplete="current-password" maxlength="72" placeholder="8 أحرف على الأقل">
+  </div>
+
+  <p class="err" id="err" role="alert"></p>
+  <button class="signin" id="submit" type="submit">تسجيل الدخول ←</button>
+  <p class="switch" id="forgotRow"><button type="button" class="link" id="forgotBtn">نسيت كلمة المرور؟</button></p>
+  <p class="switch"><span id="switchText">جديد هنا؟</span> <button type="button" class="link" id="switchBtn">إنشاء حساب</button></p>
+  <a class="back" href="index.html">الرجوع للمتجر</a>
+</form>
+
+<script src="js/demo-db.js"></script>
+<script>
+  const lamp = document.getElementById('lamp');
+  let audioCtx = null;
+  let turningOn = false;
+
+  // لازم الـ AudioContext ينعمل بعد ضغطة المستخدم (قيد المتصفح)
+  function getCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  // صوت "طقة" قصير + طنين خفيف مثل الفيديو
+  function playSound(turningOn) {
+    const ctx = getCtx();
+    const now = ctx.currentTime;
+
+    // الطقة
+    const click = ctx.createOscillator();
+    const clickGain = ctx.createGain();
+    click.type = 'square';
+    click.frequency.setValueAtTime(turningOn ? 900 : 600, now);
+    clickGain.gain.setValueAtTime(0.08, now);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    click.connect(clickGain);
+    clickGain.connect(ctx.destination);
+    click.start(now);
+    click.stop(now + 0.05);
+
+    // الطنين (فقط عند التشغيل) — نفس الكود اللي بالصورة
+    if (turningOn) {
+      const hum = ctx.createOscillator();
+      const humGain = ctx.createGain();
+      hum.type = 'sine';
+      hum.frequency.setValueAtTime(120, now + 0.05);
+      humGain.gain.setValueAtTime(0.001, now);
+      humGain.gain.linearRampToValueAtTime(0.06, now + 0.08);
+      humGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      hum.connect(humGain);
+      humGain.connect(ctx.destination);
+      hum.start(now + 0.05);
+      hum.stop(now + 0.38);
+    }
+  }
+
+  document.getElementById('chain').addEventListener('click', () => {
+    turningOn = !document.body.classList.contains('on');
+    document.body.classList.toggle('on', turningOn);
+    playSound(turningOn);
+  });
+</script>
+<script src="js/config.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const errBox = $('err');
+  const say = (t, ok) => { errBox.textContent = t; errBox.className = 'err' + (ok ? ' ok' : ''); };
+
+  // Keyboard access for the lamp chain
+  const pull = $('chain');
+  pull.setAttribute('tabindex', '0');
+  pull.setAttribute('role', 'button');
+  pull.setAttribute('aria-label', 'اسحب الخيط لتشغيل اللمبة أو إطفائها');
+  pull.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pull.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  });
+  // Never keep customers out: the form lights up as soon as they go to it
+  const wake = () => { if (!document.body.classList.contains('on')) { document.body.classList.add('on'); playSound(true); } };
+  $('card').addEventListener('focusin', wake);
+  $('card').addEventListener('pointerdown', wake);
+
+  // Only known pages are allowed as redirect target (prevents open redirects)
+  const ALLOWED_NEXT = ['index.html', 'orders.html', 'admin.html'];
+  const asked = new URLSearchParams(location.search).get('next');
+  const next = ALLOWED_NEXT.includes(asked) ? asked : 'index.html';
+
+  const cfg = window.LABPART_CONFIG;
+  if (!cfg) { say('ملف js/config.js مو موجود أو بمكان غلط.'); return; }
+  const load = src => new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = () => no(src);
+    document.head.append(s);
+  });
+  const LIB = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+               'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
+  for (const src of LIB) {
+    if (window.supabase) break;
+    try { await load(src); } catch (e) { console.warn('Could not load', e); }
+  }
+  if (!window.supabase) { say('تعذر تحميل مكتبة Supabase. تأكد من الاتصال وأعد تحميل الصفحة.'); return; }
+  const db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
+
+  try {
+    const { data } = await db.auth.getSession();
+    if (data.session) { location.replace(next); return; }
+  } catch (e) { console.error(e); }
+
+  let mode = 'signin';
+  function setMode(m) {
+    mode = m;
+    const up = m === 'signup', rs = m === 'reset';
+    $('title').textContent = rs ? 'استعادة كلمة المرور' : up ? 'إنشاء حساب' : 'أهلاً بك';
+    $('sub').textContent = rs ? 'اكتب بريدك وبنرسل لك رابط لتعيين كلمة مرور جديدة'
+      : up ? 'سجّل مرة وحدة لتقدر ترسل طلباتك' : 'سجّل دخولك لتكمل طلبك';
+    $('nameRow').hidden = !up;
+    $('pwRow').hidden = rs;
+    $('forgotRow').hidden = m !== 'signin';
+    $('password').autocomplete = up ? 'new-password' : 'current-password';
+    $('submit').textContent = rs ? 'إرسال رابط الاستعادة ←' : up ? 'إنشاء الحساب ←' : 'تسجيل الدخول ←';
+    $('switchText').textContent = rs ? 'تذكرتها؟' : up ? 'عندك حساب؟' : 'جديد هنا؟';
+    $('switchBtn').textContent = rs ? 'رجوع لتسجيل الدخول' : up ? 'تسجيل الدخول' : 'إنشاء حساب';
+    say('');
+  }
+  $('switchBtn').addEventListener('click', () => setMode(mode === 'signin' ? 'signup' : 'signin'));
+  $('forgotBtn').addEventListener('click', () => setMode('reset'));
+
+  // Password reset: the same message is shown whether or not the email has an account
+  async function sendReset(email) {
+    const btn = $('submit');
+    btn.disabled = true;
+    say('');
+    try {
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: new URL('reset.html', location.href).href
+      });
+      if (error) {
+        say(error.status === 429 ? 'استنى دقيقة وحاول من جديد.' : 'تعذر إرسال الرسالة. حاول لاحقاً.');
+        return;
+      }
+      say('إذا في حساب بهالبريد، بيوصلك رابط الاستعادة. تفقّد بريدك.', true);
+    } catch (x) {
+      console.error(x);
+      say('صار خطأ. تأكد من الاتصال وحاول من جديد.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  $('card').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    const password = $('password').value;
+    const fullName = $('fullName').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('اكتب بريد إلكتروني صحيح.'); return; }
+    if (mode === 'reset') { await sendReset(email); return; }
+    if (password.length < 8) { say('كلمة المرور لازم تكون 8 أحرف على الأقل.'); return; }
+    if (mode === 'signup' && (fullName.length < 2 || fullName.length > 100)) { say('اكتب اسمك (من 2 إلى 100 حرف).'); return; }
+
+    const btn = $('submit');
+    btn.disabled = true;
+    say('');
+    try {
+      if (mode === 'signin') {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) {
+          say(/confirm/i.test(error.message) ? 'أكّد بريدك الإلكتروني أولاً ثم سجّل دخولك.' : 'البريد أو كلمة المرور غير صحيحة.');
+          return;
+        }
+        location.replace(next);
+      } else {
+        const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
+        if (error) { say(/already|registered/i.test(error.message) ? 'هالبريد مسجّل من قبل. سجّل دخولك.' : 'تعذر إنشاء الحساب. تأكد من البيانات وحاول من جديد.'); return; }
+        if (data.session) { location.replace(next); return; }
+        setMode('signin');
+        say('تفقّد بريدك لتأكيد الحساب، وبعدها سجّل دخولك.', true);
+      }
+    } catch (x) {
+      console.error(x);
+      say('صار خطأ. تأكد من الاتصال وحاول من جديد.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

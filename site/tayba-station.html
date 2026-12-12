@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>محطة طيبة | نسخة عرض للتصفح</title>
+<meta name="description" content="محطة طيبة للمحروقات: أحدث أسعار البنزين والمازوت، مغسل ومشحم للسيارات، والدوام على مدار 24 ساعة.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1d2b2a;--muted:#5f6b6a;--accent:#0f766e;--accent-text:#fff;--line:#e3e1da;--hero:#0f3d3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1716;--card:#16231f;--text:#eef3f2;--muted:#9db0ad;--accent:#2dd4bf;--accent-text:#06201d;--line:#26373a;--hero:#0a2523;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1716;--card:#16231f;--text:#eef3f2;--muted:#9db0ad;--accent:#2dd4bf;--accent-text:#06201d;--line:#26373a;--hero:#0a2523;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--hero);color:#fff;padding:48px 0 40px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0 auto 16px;max-width:520px;opacity:.9}
+.badge{display:inline-block;background:#2dd4bf;color:#06201d;font-weight:700;padding:6px 16px;border-radius:99px}
+nav{display:flex;gap:16px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;opacity:.85}
+section{padding:36px 0}
+h2{margin:0 0 16px;font-size:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.note{color:var(--muted);font-size:.85rem;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.icon{font-size:2rem}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.result{margin-top:16px;font-size:1.2rem;font-weight:700;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div role="note" style="background:#fff7d6;color:#5b4300;border-bottom:1px solid #e6d28a;padding:8px 14px;font-weight:600;font-size:13px;text-align:center">نسخة عرض للتصفح فقط ببيانات تجريبية. <a href="index.html#portfolio" style="color:#8a5a00;text-decoration:underline">العودة إلى البورتفوليو</a></div>
+<header>
+  <div class="wrap">
+    <h1>محطة طيبة</h1>
+    <p>أحدث أسعار المحروقات، مغسل ومشحم للسيارات، وخدمتنا مستمرة لأجلك.</p>
+    <span class="badge">🕒 مفتوح 24 ساعة</span>
+    <nav><a href="#prices">الأسعار</a><a href="#services">الخدمات</a><a href="#calc">حاسبة التعبئة</a><a href="#contact">تواصل معنا</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="prices">
+    <h2>أسعار المحروقات</h2>
+    <div class="card">
+      <div class="tablebox"><table>
+        <thead><tr><th>النوع</th><th>السعر لكل ليتر</th></tr></thead>
+        <tbody id="priceBody"></tbody>
+      </table></div>
+      <p class="note" id="updated"></p>
+    </div>
+  </section>
+  <section id="services">
+    <h2>خدماتنا</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">⛽</div><h3>محروقات</h3><p>بنزين ومازوت بأحدث الأسعار، وتعبئة سريعة طوال اليوم.</p></div>
+      <div class="card"><div class="icon">🚿</div><h3>مغسل سيارات</h3><p>غسيل خارجي وداخلي لسيارتك على أيدي فريق متخصص.</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>مشحم</h3><p>تغيير الزيوت والتشحيم والفلاتر للحفاظ على أداء محرك سيارتك.</p></div>
+      <div class="card"><div class="icon">🕒</div><h3>دوام 24 ساعة</h3><p>نستقبلك في أي وقت، ليلاً أو نهاراً.</p></div>
+    </div>
+  </section>
+  <section id="calc">
+    <h2>حاسبة التعبئة</h2>
+    <div class="card">
+      <div class="calc">
+        <div><label for="fuel">نوع الوقود</label><select id="fuel"></select></div>
+        <div><label for="liters">عدد الليترات</label><input id="liters" type="number" min="0" step="1" value="20" inputmode="decimal"></div>
+      </div>
+      <div class="result" id="total"></div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>تواصل معنا</h2>
+    <div class="card">
+      <p>📍 العنوان: <span id="addr"></span></p>
+      <p>📞 الهاتف: <span id="phone"></span></p>
+      <p>🕒 ساعات الدوام: 24 ساعة، كل أيام الأسبوع</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> محطة طيبة. جميع الحقوق محفوظة.</div></footer>
+<script>
+// عدّل هذه البيانات فقط عند تغيّر الأسعار أو معلومات المحطة
+const CONFIG={
+  currency:'ل.س',
+  updated:'بيانات تجريبية للعرض',
+  address:'دمشق، بجانب ساحة باب توما',
+  phone:'6461155',
+  fuels:[
+    {name:'بنزين أوكتان 95',price:10000},
+    {name:'بنزين أوكتان 90',price:9000},
+    {name:'مازوت',price:8000}
+  ]
+};
+const fmt=n=>new Intl.NumberFormat('ar').format(Math.round(n));
+const body=document.getElementById('priceBody'),sel=document.getElementById('fuel');
+CONFIG.fuels.forEach((f,i)=>{
+  const tr=document.createElement('tr');
+  const a=document.createElement('td'),b=document.createElement('td');
+  a.textContent=f.name;b.textContent=fmt(f.price)+' '+CONFIG.currency;
+  tr.append(a,b);body.append(tr);
+  const o=document.createElement('option');o.value=i;o.textContent=f.name;sel.append(o);
+});
+document.getElementById('updated').textContent='آخر تحديث: '+CONFIG.updated;
+document.getElementById('addr').textContent=CONFIG.address;
+document.getElementById('phone').textContent=CONFIG.phone;
+document.getElementById('yr').textContent=new Date().getFullYear();
+const lit=document.getElementById('liters'),tot=document.getElementById('total');
+function calc(){
+  const l=parseFloat(lit.value)||0,f=CONFIG.fuels[sel.value];
+  tot.textContent='التكلفة: '+fmt(l*f.price)+' '+CONFIG.currency;
+}
+lit.addEventListener('input',calc);sel.addEventListener('change',calc);calc();
+</script>
+</body>
+</html>

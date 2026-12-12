@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="سياسة الضمان والاسترجاع في PC Part: مدة ضمان القطع، ما يشمله الضمان، وشروط الاسترجاع والاستبدال.">
+<title>PC PART | الضمان والاسترجاع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* نفس ألوان الموقع (أسود + برتقالي جمري + كريمي) */
+:root{
+  --bg:#0A0A0A; --card:#141210; --card-2:#1D1A17; --line:#2B2622;
+  --ember:#F25C0A; --ember-dark:#D94E05; --ember-deep:#7A2D06; --ember-light:#FF9A3B; --on-ember:#0A0A0A;
+  --title:#F4EFE6; --text:#E6E0D5; --muted:#C4B8A9; --hero-sub:#A89C8D;
+  --radius-card:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.8;color:var(--text);background:var(--bg)}
+a{color:var(--ember-light)}
+:focus-visible{outline:3px solid var(--ember-light);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-size:24px;font-weight:700;color:var(--title);text-decoration:none}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.back{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid #3A332D;border-radius:10px;color:var(--title);text-decoration:none}
+.back:hover{border-color:var(--ember);color:var(--ember-light)}
+.hero{background:radial-gradient(700px 260px at 90% -30%,rgba(242,92,10,.22) 0%,transparent 65%),var(--bg);padding:28px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,5vw,40px);line-height:1.2;color:var(--title)}
+.hero h1 span{color:var(--ember)}
+.hero p{margin:0;color:var(--hero-sub)}
+main{padding:20px 0 56px}
+
+/* تنبيه المسودة: احذف الـ div الي id=draft قبل النشر */
+.draft{margin:0 0 22px;padding:14px 16px;border:1px dashed var(--ember);border-radius:14px;background:rgba(242,92,10,.08);color:var(--ember-light);font-size:15px}
+/* القيم القابلة للتعديل: شيل وسم <mark class="fill"> بعد ما تثبّت القيمة */
+mark.fill{background:rgba(242,92,10,.22);color:var(--ember-light);padding:1px 7px;border-radius:7px;font-weight:700}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px}
+.toc a:hover{border-color:var(--ember);color:var(--ember-light)}
+
+section.p{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:16px;scroll-margin-top:16px}
+section.p h2{margin:0 0 10px;font-size:22px;line-height:1.35;color:var(--title)}
+section.p h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-inline-end:10px;vertical-align:middle}
+section.p p{margin:0 0 10px}
+section.p ul,section.p ol{margin:0 0 4px;padding-inline-start:22px}
+section.p li{margin-bottom:6px}
+section.p li::marker{color:var(--ember)}
+.tablewrap{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);color:var(--title);font-weight:700}
+tr:last-child td{border-bottom:0}
+.note{color:var(--hero-sub);font-size:14px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ember);color:var(--on-ember);font-weight:700;text-decoration:none}
+.cta:hover{background:var(--ember-dark)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--hero-sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (max-width:520px){section.p{padding:16px}}
+.hdr{display:flex;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">PC Part<small>متجر قطع الكمبيوتر</small></a>
+    <div class="hdr"><a class="back" href="index.html">رجوع للمتجر</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span>الضمان</span> والاسترجاع</h1>
+    <p>آخر تحديث: 3 كانون الأول 2026</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="draft" id="draft" role="note">
+    <strong>مسودة للمراجعة:</strong> القيم المظلّلة بالبرتقالي (المدد والأيام والتكاليف) أرقام افتراضية، عدّلها لتناسب شغلك فعلاً. بعد ما تثبّتها شيل وسم <code>&lt;mark class="fill"&gt;</code> من حواليها، واحذف هالتنبيه كاملاً (العنصر اللي <code>id="draft"</code>) قبل النشر.
+  </div>
+
+  <ul class="toc" aria-label="محتويات الصفحة">
+    <li><a href="#warranty">الضمان</a></li>
+    <li><a href="#covered">ما يشمله الضمان</a></li>
+    <li><a href="#excluded">ما لا يشمله</a></li>
+    <li><a href="#claim">كيف تطلب الضمان</a></li>
+    <li><a href="#returns">الاسترجاع والاستبدال</a></li>
+    <li><a href="#compat">التوافق</a></li>
+    <li><a href="#refund">الاسترداد</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+
+  <p>نبيع قطع كمبيوتر جديدة، ونحرص أن تصلك سليمة وتعمل كما يجب. هالصفحة بتشرح مدة الضمان، وشو بيشمل، وشروط الاسترجاع والاستبدال. إذا ذُكرت مدة ضمان مختلفة بصفحة منتج معيّن فهي المعتمدة لهالمنتج.</p>
+
+  <section class="p" id="warranty">
+    <h2>الضمان</h2>
+    <p>كل القطع مشمولة بضمان ضد عيوب التصنيع، وبتبدأ مدة الضمان من تاريخ استلام الطلب:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">القطعة</th><th scope="col">مدة الضمان</th></tr></thead>
+        <tbody>
+          <tr><td>المعالج (CPU)</td><td><mark class="fill">12 شهر</mark></td></tr>
+          <tr><td>كرت الشاشة (GPU)</td><td><mark class="fill">12 شهر</mark></td></tr>
+          <tr><td>الذاكرة (RAM)</td><td><mark class="fill">12 شهر</mark></td></tr>
+          <tr><td>الكيسات</td><td><mark class="fill">6 أشهر</mark></td></tr>
+          <tr><td>الشاشات</td><td><mark class="fill">6 أشهر</mark></td></tr>
+          <tr><td>بطاريات اللابتوب</td><td><mark class="fill">6 أشهر</mark></td></tr>
+          <tr><td>الكيبورد والماوس</td><td><mark class="fill">6 أشهر</mark></td></tr>
+          <tr><td>السماعات</td><td><mark class="fill">6 أشهر</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">احتفظ برقم الطلب (بتلاقيه بصفحة «طلباتي»)، لأنه إثبات الشراء.</p>
+  </section>
+
+  <section class="p" id="covered">
+    <h2>ما يشمله الضمان</h2>
+    <ul>
+      <li>عيوب التصنيع والأعطال الناتجة عن القطعة نفسها خلال الاستخدام الطبيعي.</li>
+      <li>إصلاح القطعة أو استبدالها بقطعة مماثلة.</li>
+      <li>إذا ما توفرت قطعة مماثلة، بنعرض عليك قطعة بمواصفات مكافئة أو أعلى، أو استرداد قيمتها.</li>
+    </ul>
+  </section>
+
+  <section class="p" id="excluded">
+    <h2>ما لا يشمله الضمان</h2>
+    <ul>
+      <li>الكسر والسقوط والضغط والتشوّه الفيزيائي.</li>
+      <li>السوائل والرطوبة والصدأ.</li>
+      <li>الحروق الناتجة عن توصيل خاطئ أو كهرباء غير مستقرة.</li>
+      <li>رفع التردد (Overclocking) أو أي تعديل على القطعة.</li>
+      <li>فتح القطعة أو إزالة ملصق الضمان أو الرقم التسلسلي.</li>
+      <li>أضرار التركيب الخاطئ، مثل ثني دبابيس المعالج أو لوحة الأم.</li>
+      <li>الاستهلاك الطبيعي، كالخدوش وتآكل الأزرار.</li>
+      <li>مشاكل البرمجيات والتعريفات، وفقدان البيانات.</li>
+    </ul>
+  </section>
+
+  <section class="p" id="claim">
+    <h2>كيف تطلب الضمان</h2>
+    <ol>
+      <li>تواصل معنا عبر واتساب وأرسل رقم الطلب ووصف العطل مع صور أو فيديو يوضح المشكلة.</li>
+      <li>منخبرك إذا كان العطل مشمول بالضمان.</li>
+      <li>سلّمنا القطعة، ويفضّل بعبوتها الأصلية مع ملحقاتها.</li>
+      <li>منفحصها خلال <mark class="fill">3 إلى 7 أيام عمل</mark> ومنخبرك بالنتيجة.</li>
+      <li>إذا انقبل الطلب منصلّح القطعة أو منستبدلها حسب الحالة.</li>
+    </ol>
+  </section>
+
+  <section class="p" id="returns">
+    <h2>الاسترجاع والاستبدال</h2>
+    <p><strong>قطعة تالفة أو مختلفة عن طلبك عند الاستلام:</strong> أبلغنا خلال <mark class="fill">48 ساعة</mark> من الاستلام مع صور أو فيديو لفتح العبوة. منستبدلها أو منرجّع المبلغ، وكلفة الشحن علينا.</p>
+    <p><strong>تغيير الرأي:</strong> بتقدر ترجّع القطعة خلال <mark class="fill">3 أيام</mark> من الاستلام بالشروط التالية:</p>
+    <ul>
+      <li>القطعة غير مستخدمة وغير مركّبة، وبحالتها الأصلية.</li>
+      <li>بعبوتها الأصلية مع كل الملحقات والكابلات.</li>
+      <li>كلفة الشحن بهالحالة على الزبون: <mark class="fill">تتحمّل الشحن</mark>.</li>
+    </ul>
+    <p><strong>ما منقبل استرجاعه:</strong></p>
+    <ul>
+      <li>قطع ركّبت أو استخدمت، مثل معالج بعد التركيب أو عليه معجون حراري.</li>
+      <li>القطع اللي انطلبت خصيصاً من الخارج بطلب منك.</li>
+      <li>القطع اللي نقصت عبوتها أو ملحقاتها أو تضررت بسبب الاستخدام.</li>
+    </ul>
+  </section>
+
+  <section class="p" id="compat">
+    <h2>التوافق مع جهازك</h2>
+    <p>تأكد من توافق القطعة مع جهازك (موديل اللابتوب أو اللوحة الأم) قبل الطلب، وبتقدر تسألنا عبر واتساب. إذا أكدنا لك التوافق وتبيّن العكس، <mark class="fill">منستبدل القطعة أو منرجّع المبلغ على حسابنا</mark>. أما إذا اخترت القطعة بدون ما تسألنا، فبتنطبق عليها شروط «تغيير الرأي».</p>
+  </section>
+
+  <section class="p" id="refund">
+    <h2>الاسترداد</h2>
+    <p>بعد استلام القطعة وفحصها، منرجّع المبلغ خلال <mark class="fill">7 أيام عمل</mark> بنفس طريقة الدفع الأصلية، أو كرصيد للشراء من المتجر إذا فضّلت ذلك.</p>
+  </section>
+
+  <section class="p" id="contact">
+    <h2>تواصل معنا</h2>
+    <p>لأي استفسار عن الضمان أو الاسترجاع أو حالة طلبك، راسلنا وبنرد عليك بأسرع وقت.</p>
+    <p><a class="cta" id="waLink" href="index.html" hidden>تواصل عبر واتساب</a></p>
+  </section>
+
+</main>
+
+
+<script src="js/demo-db.js"></script>
+<script src="js/config.js"></script>
+<script src="js/menu.js"></script>
+<script>
+  // رابط واتساب: الرقم من js/config.js (WHATSAPP_NUMBER)، وإذا فاضي الزر بيضل مخفي
+  (function () {
+    var n = String(((window.LABPART_CONFIG || {}).WHATSAPP_NUMBER) || '');
+    if (!/^\d{8,15}$/.test(n)) return;
+    var a = document.getElementById('waLink');
+    a.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent('مرحبا، عندي استفسار عن الضمان / الاسترجاع');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.hidden = false;
+  })();
+</script>
+<script src="js/footer.js" defer></script>
+</body>
+</html>

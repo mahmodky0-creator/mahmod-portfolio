@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="الشحن والتوصيل في PC Part: مناطق التوصيل ومدته وكلفته، والاستلام من المحل، وما يجب فعله عند استلام الطلب.">
+<title>PC PART | الشحن والتوصيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* نفس ألوان الموقع (أسود + برتقالي جمري + كريمي) */
+:root{
+  --bg:#0A0A0A; --card:#141210; --card-2:#1D1A17; --line:#2B2622;
+  --ember:#F25C0A; --ember-dark:#D94E05; --ember-deep:#7A2D06; --ember-light:#FF9A3B; --on-ember:#0A0A0A;
+  --title:#F4EFE6; --text:#E6E0D5; --muted:#C4B8A9; --hero-sub:#A89C8D;
+  --radius-card:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.8;color:var(--text);background:var(--bg)}
+a{color:var(--ember-light)}
+:focus-visible{outline:3px solid var(--ember-light);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-size:24px;font-weight:700;color:var(--title);text-decoration:none}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.back{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid #3A332D;border-radius:10px;color:var(--title);text-decoration:none}
+.back:hover{border-color:var(--ember);color:var(--ember-light)}
+.hero{background:radial-gradient(700px 260px at 90% -30%,rgba(242,92,10,.22) 0%,transparent 65%),var(--bg);padding:28px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,5vw,40px);line-height:1.2;color:var(--title)}
+.hero h1 span{color:var(--ember)}
+.hero p{margin:0;color:var(--hero-sub)}
+main{padding:20px 0 56px}
+
+/* تنبيه المسودة: احذف الـ div الي id=draft قبل النشر */
+.draft{margin:0 0 22px;padding:14px 16px;border:1px dashed var(--ember);border-radius:14px;background:rgba(242,92,10,.08);color:var(--ember-light);font-size:15px}
+/* القيم القابلة للتعديل: شيل وسم <mark class="fill"> بعد ما تثبّت القيمة */
+mark.fill{background:rgba(242,92,10,.22);color:var(--ember-light);padding:1px 7px;border-radius:7px;font-weight:700}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px}
+.toc a:hover{border-color:var(--ember);color:var(--ember-light)}
+
+section.p{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:16px;scroll-margin-top:16px}
+section.p h2{margin:0 0 10px;font-size:22px;line-height:1.35;color:var(--title)}
+section.p h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-inline-end:10px;vertical-align:middle}
+section.p p{margin:0 0 10px}
+section.p ul,section.p ol{margin:0 0 4px;padding-inline-start:22px}
+section.p li{margin-bottom:6px}
+section.p li::marker{color:var(--ember)}
+.tablewrap{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);color:var(--title);font-weight:700}
+tr:last-child td{border-bottom:0}
+.note{color:var(--hero-sub);font-size:14px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ember);color:var(--on-ember);font-weight:700;text-decoration:none}
+.cta:hover{background:var(--ember-dark)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--hero-sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (max-width:520px){section.p{padding:16px}}
+.hdr{display:flex;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">PC Part<small>متجر قطع الكمبيوتر</small></a>
+    <div class="hdr"><a class="back" href="index.html">رجوع للمتجر</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span>الشحن</span> والتوصيل</h1>
+    <p>آخر تحديث: 3 كانون الأول 2026</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="draft" id="draft" role="note">
+    <strong>مسودة للمراجعة:</strong> القيم المظلّلة بالبرتقالي (المناطق والمدد والكلف والعنوان) أرقام ونصوص افتراضية، عدّلها لتناسب شغلك فعلاً. بعد ما تثبّتها شيل وسم <code>&lt;mark class="fill"&gt;</code> من حواليها، واحذف هالتنبيه كاملاً (العنصر اللي <code>id="draft"</code>) قبل النشر.
+  </div>
+
+  <ul class="toc" aria-label="محتويات الصفحة">
+    <li><a href="#how">كيف يتم الطلب</a></li>
+    <li><a href="#areas">مناطق التوصيل</a></li>
+    <li><a href="#pickup">الاستلام من المحل</a></li>
+    <li><a href="#prep">تجهيز الطلب</a></li>
+    <li><a href="#payment">الدفع</a></li>
+    <li><a href="#receive">عند الاستلام</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+
+  <p>بنوصّل طلبك لباب بيتك أو بتستلمه من عندنا. هالصفحة بتشرح خطوات الطلب، ومناطق التوصيل ومدته وكلفته، وشو لازم تعمل لما يوصلك الطرد.</p>
+
+  <section class="p" id="how">
+    <h2>كيف يتم الطلب</h2>
+    <ol>
+      <li>اختار القطع وأرسل الطلب من الموقع (بتحتاج حساب).</li>
+      <li>منتواصل معك عبر الهاتف أو واتساب خلال <mark class="fill">24 ساعة</mark> لتأكيد توفر القطع والسعر وتفاصيل التوصيل.</li>
+      <li>بعد ما تأكد الطلب منجهّز القطع ومنرسلها لعنوانك.</li>
+      <li>بتقدر تتابع حالة طلبك دائماً من صفحة «طلباتي».</li>
+    </ol>
+    <p class="note">تأكد من كتابة رقم هاتف شغّال وعنوان واضح، لأن التواصل معك وتوصيل الطلب بيعتمدوا عليهم.</p>
+  </section>
+
+  <section class="p" id="areas">
+    <h2>مناطق التوصيل ومدته وكلفته</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">المنطقة</th><th scope="col">مدة التوصيل</th><th scope="col">الكلفة</th></tr></thead>
+        <tbody>
+          <tr><td><mark class="fill">داخل مدينتك</mark></td><td><mark class="fill">1 إلى 2 يوم عمل</mark></td><td><mark class="fill">حدد الكلفة</mark></td></tr>
+          <tr><td><mark class="fill">المحافظات الأخرى</mark></td><td><mark class="fill">3 إلى 5 أيام عمل</mark></td><td><mark class="fill">حدد الكلفة</mark></td></tr>
+          <tr><td>الاستلام من المحل</td><td>بعد تأكيد الطلب</td><td>بدون كلفة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">المدة بتُحسب من لحظة تأكيد الطلب مع القطع جاهزة، مو من لحظة إرساله. الكلفة النهائية بنخبرك فيها قبل الشحن، وممكن تختلف حسب المنطقة ووزن الطلب.</p>
+  </section>
+
+  <section class="p" id="pickup">
+    <h2>الاستلام من المحل</h2>
+    <p>إذا بتفضّل تستلم طلبك بنفسك، منخبرك لما يصير جاهز. خد معك رقم الطلب وهوية شخصية.</p>
+    <ul>
+      <li>العنوان: <mark class="fill">أضف عنوان المحل</mark></li>
+      <li>ساعات العمل: <mark class="fill">أضف ساعات العمل</mark></li>
+    </ul>
+  </section>
+
+  <section class="p" id="prep">
+    <h2>تجهيز الطلب</h2>
+    <ul>
+      <li>منجهّز طلبك خلال <mark class="fill">1 إلى 2 يوم عمل</mark> من تأكيده.</li>
+      <li>إذا قطعة من طلبك ما عادت متوفرة، منتواصل معك قبل الشحن لنعرض عليك بديل أو منعدّل الطلب.</li>
+      <li>القطع الحساسة (كرت الشاشة، الشاشات، المعالجات) بتتغلّف بتغليف يحمي من الصدمات.</li>
+    </ul>
+  </section>
+
+  <section class="p" id="payment">
+    <h2>الدفع</h2>
+    <p>طرق الدفع المتاحة: <mark class="fill">الدفع عند الاستلام</mark>. منتفق معك على التفاصيل وقت تأكيد الطلب، وما بنطلب منك أي مبلغ قبل التأكيد.</p>
+  </section>
+
+  <section class="p" id="receive">
+    <h2>عند استلام الطلب</h2>
+    <ol>
+      <li>افحص الطرد وقت الاستلام، وإذا في ضرر ظاهر على العبوة سجّل ملاحظة مع المندوب وصوّرها.</li>
+      <li>ننصحك تصوّر فتح الطرد بفيديو، لأنه بيسهّل أي مطالبة بالضمان أو الاستبدال.</li>
+      <li>إذا القطعة تالفة أو مختلفة عن طلبك، أبلغنا خلال <mark class="fill">48 ساعة</mark>، وبنتصرف حسب <a href="warranty-returns.html">سياسة الضمان والاسترجاع</a>.</li>
+    </ol>
+    <p>إذا ما قدرنا نوصل لك بعد <mark class="fill">محاولتين</mark> لأن الهاتف مغلق أو العنوان غير واضح، ممكن نوقف الطلب لحد ما تتواصل معنا.</p>
+  </section>
+
+  <section class="p" id="contact">
+    <h2>تواصل معنا</h2>
+    <p>لأي استفسار عن توصيل طلبك أو تغيير عنوانه، راسلنا وبنرد عليك بأسرع وقت.</p>
+    <p><a class="cta" id="waLink" href="index.html" hidden>تواصل عبر واتساب</a></p>
+  </section>
+
+</main>
+
+<script src="js/demo-db.js"></script>
+<script src="js/config.js"></script>
+<script src="js/menu.js"></script>
+<script>
+  // رابط واتساب: الرقم من js/config.js (WHATSAPP_NUMBER)، وإذا فاضي الزر بيضل مخفي
+  (function () {
+    var n = String(((window.LABPART_CONFIG || {}).WHATSAPP_NUMBER) || '');
+    if (!/^\d{8,15}$/.test(n)) return;
+    var a = document.getElementById('waLink');
+    a.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent('مرحبا، عندي استفسار عن الشحن والتوصيل');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.hidden = false;
+  })();
+</script>
+<script src="js/footer.js" defer></script>
+</body>
+</html>
