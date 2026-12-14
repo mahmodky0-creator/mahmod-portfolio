@@ -912,6 +912,10 @@
             resize: vertical;
         }
 
+        .form-status { min-height: 1.5em; margin: 0; font-weight: 600; }
+        .form-status[data-state="ok"] { color: var(--accent-text); }
+        .form-status[data-state="error"] { color: #e5484d; }
+
         .contact-form .button {
             justify-self: start;
             border: 0;
@@ -1256,7 +1260,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">تصورات واجهات</p>
                     <h2>أنظمة إدارة ERP/CRM</h2>
-                    <p>أنظمة لإدارة العملاء والمشتريات والمبيعات. نظام العملاء يفتح نسخة عرض ببيانات تجريبية، وبطاقة المشتريات والمبيعات ما زالت صفحة تصور ثابتة.</p>
+                    <p>أنظمة لإدارة العملاء والمشتريات والمبيعات. النظامان يفتحان نسخة عرض للتصفح فقط ببيانات تجريبية.</p>
                 </div>
 
                 <div class="projects-grid">
@@ -1280,11 +1284,11 @@
                         </div>
                         <div class="project-content">
                             <span class="project-category">ERP</span>
-                            <h3>نظام المشتريات والمبيعات</h3>
-                            <p>وحدة للمشتريات والمبيعات: الموردون، فواتير الشراء والبيع، تكلفة الأصناف، دفعات الموردين، وكشوف الحساب.</p>
-                            <div class="project-tags"><span>Node.js</span><span>SQLite</span><span>فواتير</span><span>كشف حساب</span></div>
+                            <h3>نظام المبيعات والتوزيع</h3>
+                            <p>نظام ERP للمبيعات والتوزيع بواجهة عربية: فواتير بيع وشراء بعملتين (دولار وليرة)، نشرات أسعار وخصومات، مخزون وجلسات تحميل المندوبين مع الجرد، ذمم المندوبين، مرتجعات بموافقة المدير، تقارير ولوحة إدارة برسوم بيانية، وصلاحيات حسب الدور.</p>
+                            <div class="project-tags"><span>Node.js</span><span>SQLite</span><span>JavaScript</span><span>صلاحيات</span></div>
                             <div class="project-links">
-                                <a href="erp-sales.html"><i class="fa-solid fa-eye" aria-hidden="true"></i>تصور الواجهة</a>
+                                <a href="erp-sales/index.html"><i class="fa-solid fa-eye" aria-hidden="true"></i>تصفّح النظام (عرض فقط)</a>
                             </div>
                         </div>
                     </article>
@@ -1303,9 +1307,12 @@
                             <a href="#">
                                 <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
                             </a>
+                            <a href="https://wa.me/963969097858" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>واتساب</span>
+                            </a>
                         </div>
                     </div>
-                    <form class="contact-form" action="https://formspree.io/f/maqzqqjn" method="POST">
+                    <form class="contact-form" id="contact-form" action="https://formspree.io/f/maqzqqjn" method="POST">
                         <div class="form-row">
                             <div class="field">
                                 <label for="contact-name">الاسم</label>
@@ -1313,14 +1320,16 @@
                             </div>
                             <div class="field">
                                 <label for="contact-email">البريد الإلكتروني</label>
-                                <input id="contact-email" type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+                                <input id="contact-email" type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" required>
                             </div>
                         </div>
                         <div class="field">
                             <label for="contact-message">كيف أقدر أساعدك؟</label>
                             <textarea id="contact-message" name="message" placeholder="احكيلي عن فكرتك أو مشروعك..." required></textarea>
                         </div>
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                         <button class="button" type="submit">إرسال الرسالة <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -1450,6 +1459,33 @@
         }, { passive: true });
         window.addEventListener('resize', () => showBubble(shownLink));
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => showBubble(shownLink));
+
+        const contactForm = document.getElementById('contact-form');
+        const contactStatus = document.getElementById('contact-status');
+        if (contactForm && contactStatus) {
+            contactForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const button = contactForm.querySelector('button[type="submit"]');
+                const show = (text, ok) => { contactStatus.textContent = text; contactStatus.dataset.state = ok ? 'ok' : 'error'; };
+                button.disabled = true;
+                show('جارٍ الإرسال...', true);
+                try {
+                    const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
+                    if (response.ok) {
+                        contactForm.reset();
+                        show('وصلتني رسالتك، شكراً. بجاوبك قريباً.', true);
+                    } else {
+                        let detail = '';
+                        try { const data = await response.json(); detail = (data.errors || []).map((e) => e.message).join(' ') || data.error || ''; } catch { /* بلا تفاصيل */ }
+                        show('تعذّر الإرسال' + (detail ? ' (' + detail + ')' : '') + '. جرّب مرة ثانية أو راسلني عبر واتساب.', false);
+                    }
+                } catch {
+                    show('تعذّر الاتصال بالخادم. تأكد من الإنترنت أو راسلني عبر واتساب.', false);
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        }
 
         setTheme(document.documentElement.dataset.theme, false);
         document.getElementById('current-year').textContent = new Date().getFullYear();

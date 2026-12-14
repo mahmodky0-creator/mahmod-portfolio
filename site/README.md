@@ -28,3 +28,9 @@
 - نموذج التواصل يستخدم Formspree. غيّر قيمة `action` في النموذج إلى معرّف النموذج الخاص بك إذا لزم الأمر.
 - إعداد المظهر محفوظ في `localStorage` باسم `portfolio-theme`. عند أول زيارة، يتبع الموقع تفضيل المظهر في الجهاز.
 - الخطوط والأيقونات تُحمّل من Google Fonts وFont Awesome عبر CDN.
+
+
+## نسخ العرض للتصفح فقط
+- `crm/` و`erp-sales/` و`pc-part/` و`tayba-station.html`: نسخ للتصفح ببيانات تجريبية.
+- `erp-sales/demo-api.js` يعترض طلبات `/api/*` ويرجع بيانات وهمية من الذاكرة، وأي عملية حفظ أو تعديل تُرفض. لا يوجد خادم ولا قاعدة بيانات.
+- `erp-sales/index.html` يشغّل `app.bundle.js` (ملف واحد مجمّع من `app.js` ومجلد `views/`)، فيعمل بالضغط المزدوج وعلى أي استضافة. إذا عدّلت أي ملف مصدر أعد التجميع: `npx esbuild app.js --bundle --format=iife --outfile=app.bundle.js`.
